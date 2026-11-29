@@ -28,7 +28,8 @@ The project is published in 19 parts. Each part adds working code to this reposi
 | 2 | [How we measure: tasks, leak and gen, noise and the zero rule](docs/articles/en/02_measurement.md) | published |
 | 3 | [The corpus: where the text comes from and why the recipe is frozen](docs/articles/en/03_corpus.md) | published |
 | 4 | [Lemmas as objects: tokenizer v3](docs/articles/en/04_lemmas.md) | published |
-| 5–6 | Why not BPE, segments and pairs | planned |
+| 5 | [Why lemmas, and not BPE or syllables](docs/articles/en/05_units.md) | published |
+| 6 | Segments and pairs | planned |
 | 7–10 | Rank matrices and B = Fᵀ, Zipf weights, normalization → PMI, PMI without counts | planned |
 | 11–17 | Geometric mean, clouds, window memory, recall, n-grams, switching, the champion end to end | planned |
 | 18–19 | Vocabulary: general words vs names; results and open directions | planned |
@@ -48,11 +49,12 @@ In Jupyter: `%pip install -r requirements.txt`, then `!python …` for each comm
 
 | part | command |
 |---|---|
-| 1–4, figures | `python docs/figures/make_part01_figures.py` … `make_part04_figures.py` |
+| 1–5, figures | `python docs/figures/make_part01_figures.py` … `make_part05_figures.py` |
 | 2, the working 300 tasks | `python scripts/part02/select_tasks.py` |
 | 3, corpus | `python scripts/fetch_data.py --what corpus`, check `python scripts/part03/check_manifest.py` |
 | 3, line preparation | `python scripts/part03/preprocess_v3.py --demo` |
 | 4, streams | `python scripts/fetch_data.py --what streams` or build `python scripts/part04/build_streams_v3.py` |
+| 5, BPE and syllables | `python scripts/part05/bpe_continuation_share.py`, `python scripts/part05/probe_syllab_check_v1.py`, `python scripts/part05/bpe_g_baseline.py`, syllable scripts in `scripts/part05/syllab/` |
 
 Where the data lives, what is downloaded from Hugging Face and which links are still placeholders: [docs/DATA_PATHS.md](docs/DATA_PATHS.md).
 
