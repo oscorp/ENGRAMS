@@ -13,3 +13,4 @@ razdel>=0.5              # часть 4: границы предложений
 huggingface_hub>=0.25    # scripts/fetch_data.py: корпус и потоки с Hugging Face
 tokenizers>=0.20         # часть 5: токенизатор BPE
 pymorphy3>=2.0           # часть 5: формы слова в пробе слогов
+scipy>=1.11              # часть 6: разреженные ранговые матрицы

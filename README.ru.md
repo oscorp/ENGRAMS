@@ -29,7 +29,7 @@ ENGRAMS — модель языка, построенная на статист�
 | 3 | [Корпус: откуда текст и почему рецепт подготовки нельзя менять](docs/articles/ru/03_corpus.md) | опубликована |
 | 4 | [Леммы как объекты: токенизатор v3](docs/articles/ru/04_lemmas.md) | опубликована |
 | 5 | [Почему леммы, а не BPE и не слоги](docs/articles/ru/05_units.md) | опубликована |
-| 6 | Отрезки и пары | впереди |
+| 6 | [Отрезки и пары: где кончается связь](docs/articles/ru/06_segments.md) | опубликована |
 | 7–10 | Ранговые матрицы и B = Fᵀ, веса Ципфа, нормировка → PMI, PMI без счётчиков | впереди |
 | 11–17 | Геометрическое среднее, облака, память окон, воспоминание, n-граммы, переключение, чемпион целиком | впереди |
 | 18–19 | Словарь: общая лексика и имена; итоги и открытые направления | впереди |
@@ -49,12 +49,13 @@ python scripts/smoke_test.py                 # проверка конвейер
 
 | часть | команда |
 |---|---|
-| 1–5, рисунки | `python docs/figures/make_part01_figures.py` … `make_part05_figures.py` |
+| 1–6, рисунки | `python docs/figures/make_part01_figures.py` … `make_part06_figures.py` |
 | 2, рабочие 300 задач | `python scripts/part02/select_tasks.py` |
 | 3, корпус | `python scripts/fetch_data.py --what corpus`, проверка `python scripts/part03/check_manifest.py` |
 | 3, подготовка строки | `python scripts/part03/preprocess_v3.py --demo` |
 | 4, потоки | `python scripts/fetch_data.py --what streams` или сборка `python scripts/part04/build_streams_v3.py` |
 | 5, BPE и слоги | `python scripts/part05/bpe_continuation_share.py`, `python scripts/part05/probe_syllab_check_v1.py`, `python scripts/part05/bpe_g_baseline.py`, слоговые скрипты — `scripts/part05/syllab/` |
+| 6, отрезки и пары | `python scripts/part06/segments.py`, `python scripts/part06/count_pairs.py`, `python scripts/part06/boundary_rules_quality.py --n-tasks 3000 --query rule` |
 
 Где лежат данные, что скачивается с Hugging Face и какие ссылки пока заглушки: [docs/DATA_PATHS.md](docs/DATA_PATHS.md).
 
