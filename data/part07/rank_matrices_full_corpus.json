@@ -1,0 +1,417 @@
+{
+ "version": "v3",
+ "vocab_size": 100005,
+ "max_dist": 60,
+ "punct_mode": "hinge",
+ "separators": [
+  99946,
+  99947,
+  99948,
+  99949
+ ],
+ "out_dtype": "float32",
+ "counting_dtype": "int64 (точно)",
+ "n_chunks": 584,
+ "segments_rule": "pair_positions (scripts/part06/segments.py), sentence end (. ! ? …), hinge",
+ "ranks": {
+  "R01": {
+   "nnz": 44602286,
+   "total_pairs": 1080086060,
+   "max_count": 7603712,
+   "float32_exact": true
+  },
+  "R02": {
+   "nnz": 71420699,
+   "total_pairs": 1025534939,
+   "max_count": 7551956,
+   "float32_exact": true
+  },
+  "R03": {
+   "nnz": 80542035,
+   "total_pairs": 971838467,
+   "max_count": 5826551,
+   "float32_exact": true
+  },
+  "R04": {
+   "nnz": 83743169,
+   "total_pairs": 920610830,
+   "max_count": 6456772,
+   "float32_exact": true
+  },
+  "R05": {
+   "nnz": 83371648,
+   "total_pairs": 871028754,
+   "max_count": 4947015,
+   "float32_exact": true
+  },
+  "R06": {
+   "nnz": 82550504,
+   "total_pairs": 822999080,
+   "max_count": 6129367,
+   "float32_exact": true
+  },
+  "R07": {
+   "nnz": 80443667,
+   "total_pairs": 776693039,
+   "max_count": 4527254,
+   "float32_exact": true
+  },
+  "R08": {
+   "nnz": 78555009,
+   "total_pairs": 732384788,
+   "max_count": 5148691,
+   "float32_exact": true
+  },
+  "R09": {
+   "nnz": 76060957,
+   "total_pairs": 690202914,
+   "max_count": 4238016,
+   "float32_exact": true
+  },
+  "R10": {
+   "nnz": 73762077,
+   "total_pairs": 650104733,
+   "max_count": 4324691,
+   "float32_exact": true
+  },
+  "R11": {
+   "nnz": 71071749,
+   "total_pairs": 612121008,
+   "max_count": 3725998,
+   "float32_exact": true
+  },
+  "R12": {
+   "nnz": 68792682,
+   "total_pairs": 576227740,
+   "max_count": 4070116,
+   "float32_exact": true
+  },
+  "R13": {
+   "nnz": 66166807,
+   "total_pairs": 542389314,
+   "max_count": 3444495,
+   "float32_exact": true
+  },
+  "R14": {
+   "nnz": 63885075,
+   "total_pairs": 510562691,
+   "max_count": 3583454,
+   "float32_exact": true
+  },
+  "R15": {
+   "nnz": 61464042,
+   "total_pairs": 480688776,
+   "max_count": 3303463,
+   "float32_exact": true
+  },
+  "R16": {
+   "nnz": 59202645,
+   "total_pairs": 452741115,
+   "max_count": 3364330,
+   "float32_exact": true
+  },
+  "R17": {
+   "nnz": 56863542,
+   "total_pairs": 426651988,
+   "max_count": 2988538,
+   "float32_exact": true
+  },
+  "R18": {
+   "nnz": 54819350,
+   "total_pairs": 402353491,
+   "max_count": 3180493,
+   "float32_exact": true
+  },
+  "R19": {
+   "nnz": 52641944,
+   "total_pairs": 379757630,
+   "max_count": 2785144,
+   "float32_exact": true
+  },
+  "R20": {
+   "nnz": 50760752,
+   "total_pairs": 358780034,
+   "max_count": 2966031,
+   "float32_exact": true
+  },
+  "R21": {
+   "nnz": 48847132,
+   "total_pairs": 339312615,
+   "max_count": 2690113,
+   "float32_exact": true
+  },
+  "R22": {
+   "nnz": 47089235,
+   "total_pairs": 321260771,
+   "max_count": 2727747,
+   "float32_exact": true
+  },
+  "R23": {
+   "nnz": 45328593,
+   "total_pairs": 304524331,
+   "max_count": 2491788,
+   "float32_exact": true
+  },
+  "R24": {
+   "nnz": 43760861,
+   "total_pairs": 289008078,
+   "max_count": 2670337,
+   "float32_exact": true
+  },
+  "R25": {
+   "nnz": 42157218,
+   "total_pairs": 274623850,
+   "max_count": 2392593,
+   "float32_exact": true
+  },
+  "R26": {
+   "nnz": 40724561,
+   "total_pairs": 261298313,
+   "max_count": 2455071,
+   "float32_exact": true
+  },
+  "R27": {
+   "nnz": 39317317,
+   "total_pairs": 248948749,
+   "max_count": 2303412,
+   "float32_exact": true
+  },
+  "R28": {
+   "nnz": 38053333,
+   "total_pairs": 237497944,
+   "max_count": 2377494,
+   "float32_exact": true
+  },
+  "R29": {
+   "nnz": 36774273,
+   "total_pairs": 226874804,
+   "max_count": 2167164,
+   "float32_exact": true
+  },
+  "R30": {
+   "nnz": 35652143,
+   "total_pairs": 217025825,
+   "max_count": 2308239,
+   "float32_exact": true
+  },
+  "R31": {
+   "nnz": 34507238,
+   "total_pairs": 207879845,
+   "max_count": 2075300,
+   "float32_exact": true
+  },
+  "R32": {
+   "nnz": 33489480,
+   "total_pairs": 199379557,
+   "max_count": 2193174,
+   "float32_exact": true
+  },
+  "R33": {
+   "nnz": 32477939,
+   "total_pairs": 191470034,
+   "max_count": 2025939,
+   "float32_exact": true
+  },
+  "R34": {
+   "nnz": 31557703,
+   "total_pairs": 184105493,
+   "max_count": 2075409,
+   "float32_exact": true
+  },
+  "R35": {
+   "nnz": 30657021,
+   "total_pairs": 177240715,
+   "max_count": 1957479,
+   "float32_exact": true
+  },
+  "R36": {
+   "nnz": 29855344,
+   "total_pairs": 170833950,
+   "max_count": 2050799,
+   "float32_exact": true
+  },
+  "R37": {
+   "nnz": 29034692,
+   "total_pairs": 164849651,
+   "max_count": 1877885,
+   "float32_exact": true
+  },
+  "R38": {
+   "nnz": 28311235,
+   "total_pairs": 159256482,
+   "max_count": 1940622,
+   "float32_exact": true
+  },
+  "R39": {
+   "nnz": 27585574,
+   "total_pairs": 154030171,
+   "max_count": 1822894,
+   "float32_exact": true
+  },
+  "R40": {
+   "nnz": 26929340,
+   "total_pairs": 149136220,
+   "max_count": 1912712,
+   "float32_exact": true
+  },
+  "R41": {
+   "nnz": 26264086,
+   "total_pairs": 144545071,
+   "max_count": 1756207,
+   "float32_exact": true
+  },
+  "R42": {
+   "nnz": 25693123,
+   "total_pairs": 140232446,
+   "max_count": 1855953,
+   "float32_exact": true
+  },
+  "R43": {
+   "nnz": 25094145,
+   "total_pairs": 136177384,
+   "max_count": 1705679,
+   "float32_exact": true
+  },
+  "R44": {
+   "nnz": 24556450,
+   "total_pairs": 132359585,
+   "max_count": 1784633,
+   "float32_exact": true
+  },
+  "R45": {
+   "nnz": 24030345,
+   "total_pairs": 128759085,
+   "max_count": 1686440,
+   "float32_exact": true
+  },
+  "R46": {
+   "nnz": 23544199,
+   "total_pairs": 125359903,
+   "max_count": 1723279,
+   "float32_exact": true
+  },
+  "R47": {
+   "nnz": 23060377,
+   "total_pairs": 122144334,
+   "max_count": 1619741,
+   "float32_exact": true
+  },
+  "R48": {
+   "nnz": 22620896,
+   "total_pairs": 119099041,
+   "max_count": 1712190,
+   "float32_exact": true
+  },
+  "R49": {
+   "nnz": 22175079,
+   "total_pairs": 116210779,
+   "max_count": 1585791,
+   "float32_exact": true
+  },
+  "R50": {
+   "nnz": 21774142,
+   "total_pairs": 113468195,
+   "max_count": 1650373,
+   "float32_exact": true
+  },
+  "R51": {
+   "nnz": 21372501,
+   "total_pairs": 110859863,
+   "max_count": 1551224,
+   "float32_exact": true
+  },
+  "R52": {
+   "nnz": 21004266,
+   "total_pairs": 108376106,
+   "max_count": 1612531,
+   "float32_exact": true
+  },
+  "R53": {
+   "nnz": 20626760,
+   "total_pairs": 106007534,
+   "max_count": 1505245,
+   "float32_exact": true
+  },
+  "R54": {
+   "nnz": 20289310,
+   "total_pairs": 103746276,
+   "max_count": 1578890,
+   "float32_exact": true
+  },
+  "R55": {
+   "nnz": 19943519,
+   "total_pairs": 101586398,
+   "max_count": 1480662,
+   "float32_exact": true
+  },
+  "R56": {
+   "nnz": 19636727,
+   "total_pairs": 99519589,
+   "max_count": 1543037,
+   "float32_exact": true
+  },
+  "R57": {
+   "nnz": 19322728,
+   "total_pairs": 97539843,
+   "max_count": 1451939,
+   "float32_exact": true
+  },
+  "R58": {
+   "nnz": 19025182,
+   "total_pairs": 95641761,
+   "max_count": 1494443,
+   "float32_exact": true
+  },
+  "R59": {
+   "nnz": 18731809,
+   "total_pairs": 93820462,
+   "max_count": 1412150,
+   "float32_exact": true
+  },
+  "R60": {
+   "nnz": 18465903,
+   "total_pairs": 92070957,
+   "max_count": 1487087,
+   "float32_exact": true
+  }
+ },
+ "total_nnz": 2520062418,
+ "service_word_checks": {
+  "и": {
+   "id": 6,
+   "row_nnz": 91330,
+   "col_nnz": 92570
+  },
+  "а": {
+   "id": 22,
+   "row_nnz": 44233,
+   "col_nnz": 7975
+  },
+  "с": {
+   "id": 9,
+   "row_nnz": 64852,
+   "col_nnz": 67698
+  },
+  "о": {
+   "id": 28,
+   "row_nnz": 31755,
+   "col_nnz": 24228
+  },
+  "у": {
+   "id": 50,
+   "row_nnz": 37779,
+   "col_nnz": 28732
+  },
+  "я": {
+   "id": 403,
+   "row_nnz": 8064,
+   "col_nnz": 7201
+  },
+  "в": {
+   "id": 5,
+   "row_nnz": 71805,
+   "col_nnz": 85150
+  }
+ },
+ "source": "author's build report of 29.07.2026 (fit_delta_FS_v3.py = scripts/part07/fit_rank_matrices.py), 584 chunks of corpus v3"
+}

@@ -1,0 +1,41 @@
+{
+ "meta": {
+  "script": "scripts/part07/check_transpose.py",
+  "stream": "data/streams_v3/lemmas_npy_v3/chunk_000002.npy",
+  "tokens": 1815018,
+  "rule": "sentence end (4 marks), hinge",
+  "all_equal": true
+ },
+ "ranks": {
+  "R01": {
+   "nnz": 598626,
+   "pairs": 1815017,
+   "cells_differ": 0
+  },
+  "R02": {
+   "nnz": 721229,
+   "pairs": 1714826,
+   "cells_differ": 0
+  },
+  "R05": {
+   "nnz": 688221,
+   "pairs": 1432398,
+   "cells_differ": 0
+  },
+  "R15": {
+   "nnz": 383851,
+   "pairs": 711574,
+   "cells_differ": 0
+  },
+  "R30": {
+   "nnz": 151385,
+   "pairs": 244501,
+   "cells_differ": 0
+  },
+  "R60": {
+   "nnz": 43125,
+   "pairs": 63907,
+   "cells_differ": 0
+  }
+ }
+}

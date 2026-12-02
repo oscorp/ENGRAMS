@@ -1,0 +1,432 @@
+{
+ "script": "scripts/part07/fit_rank_matrices.py",
+ "vocab_size": 100005,
+ "max_dist": 60,
+ "boundary": "sent4",
+ "punct_mode": "hinge",
+ "separators": [
+  99946,
+  99947,
+  99948,
+  99949
+ ],
+ "counting_dtype": "int64",
+ "out_dtype": "float32",
+ "n_chunks": 1,
+ "chunks": [
+  "chunk_000002"
+ ],
+ "segments_rule": "scripts/part06/segments.py: pair_positions",
+ "ranks": {
+  "R01": {
+   "nnz": 598626,
+   "total_pairs": 1815017,
+   "max_count": 11372,
+   "float32_exact": true
+  },
+  "R02": {
+   "nnz": 721229,
+   "total_pairs": 1714826,
+   "max_count": 11807,
+   "float32_exact": true
+  },
+  "R03": {
+   "nnz": 739946,
+   "total_pairs": 1615772,
+   "max_count": 9137,
+   "float32_exact": true
+  },
+  "R04": {
+   "nnz": 721419,
+   "total_pairs": 1522105,
+   "max_count": 12066,
+   "float32_exact": true
+  },
+  "R05": {
+   "nnz": 688221,
+   "total_pairs": 1432398,
+   "max_count": 9384,
+   "float32_exact": true
+  },
+  "R06": {
+   "nnz": 656613,
+   "total_pairs": 1344945,
+   "max_count": 10366,
+   "float32_exact": true
+  },
+  "R07": {
+   "nnz": 621996,
+   "total_pairs": 1259948,
+   "max_count": 7839,
+   "float32_exact": true
+  },
+  "R08": {
+   "nnz": 589300,
+   "total_pairs": 1177970,
+   "max_count": 8872,
+   "float32_exact": true
+  },
+  "R09": {
+   "nnz": 556284,
+   "total_pairs": 1099365,
+   "max_count": 6701,
+   "float32_exact": true
+  },
+  "R10": {
+   "nnz": 524002,
+   "total_pairs": 1024805,
+   "max_count": 7060,
+   "float32_exact": true
+  },
+  "R11": {
+   "nnz": 493645,
+   "total_pairs": 954041,
+   "max_count": 5609,
+   "float32_exact": true
+  },
+  "R12": {
+   "nnz": 464137,
+   "total_pairs": 887477,
+   "max_count": 6083,
+   "float32_exact": true
+  },
+  "R13": {
+   "nnz": 436293,
+   "total_pairs": 824898,
+   "max_count": 4916,
+   "float32_exact": true
+  },
+  "R14": {
+   "nnz": 409084,
+   "total_pairs": 766289,
+   "max_count": 4825,
+   "float32_exact": true
+  },
+  "R15": {
+   "nnz": 383851,
+   "total_pairs": 711574,
+   "max_count": 4138,
+   "float32_exact": true
+  },
+  "R16": {
+   "nnz": 359880,
+   "total_pairs": 660389,
+   "max_count": 4450,
+   "float32_exact": true
+  },
+  "R17": {
+   "nnz": 337418,
+   "total_pairs": 612804,
+   "max_count": 3539,
+   "float32_exact": true
+  },
+  "R18": {
+   "nnz": 316511,
+   "total_pairs": 568661,
+   "max_count": 3538,
+   "float32_exact": true
+  },
+  "R19": {
+   "nnz": 296848,
+   "total_pairs": 527850,
+   "max_count": 3118,
+   "float32_exact": true
+  },
+  "R20": {
+   "nnz": 278240,
+   "total_pairs": 490195,
+   "max_count": 3205,
+   "float32_exact": true
+  },
+  "R21": {
+   "nnz": 260941,
+   "total_pairs": 455466,
+   "max_count": 2701,
+   "float32_exact": true
+  },
+  "R22": {
+   "nnz": 244774,
+   "total_pairs": 423444,
+   "max_count": 2631,
+   "float32_exact": true
+  },
+  "R23": {
+   "nnz": 229870,
+   "total_pairs": 393897,
+   "max_count": 2305,
+   "float32_exact": true
+  },
+  "R24": {
+   "nnz": 215883,
+   "total_pairs": 366791,
+   "max_count": 2473,
+   "float32_exact": true
+  },
+  "R25": {
+   "nnz": 203346,
+   "total_pairs": 341897,
+   "max_count": 2061,
+   "float32_exact": true
+  },
+  "R26": {
+   "nnz": 191286,
+   "total_pairs": 319056,
+   "max_count": 1980,
+   "float32_exact": true
+  },
+  "R27": {
+   "nnz": 180142,
+   "total_pairs": 297991,
+   "max_count": 1832,
+   "float32_exact": true
+  },
+  "R28": {
+   "nnz": 169744,
+   "total_pairs": 278615,
+   "max_count": 1891,
+   "float32_exact": true
+  },
+  "R29": {
+   "nnz": 160126,
+   "total_pairs": 260812,
+   "max_count": 1638,
+   "float32_exact": true
+  },
+  "R30": {
+   "nnz": 151385,
+   "total_pairs": 244501,
+   "max_count": 1608,
+   "float32_exact": true
+  },
+  "R31": {
+   "nnz": 142984,
+   "total_pairs": 229544,
+   "max_count": 1476,
+   "float32_exact": true
+  },
+  "R32": {
+   "nnz": 135169,
+   "total_pairs": 215743,
+   "max_count": 1551,
+   "float32_exact": true
+  },
+  "R33": {
+   "nnz": 128411,
+   "total_pairs": 203105,
+   "max_count": 1246,
+   "float32_exact": true
+  },
+  "R34": {
+   "nnz": 121676,
+   "total_pairs": 191450,
+   "max_count": 1244,
+   "float32_exact": true
+  },
+  "R35": {
+   "nnz": 115493,
+   "total_pairs": 180695,
+   "max_count": 1181,
+   "float32_exact": true
+  },
+  "R36": {
+   "nnz": 109476,
+   "total_pairs": 170792,
+   "max_count": 1244,
+   "float32_exact": true
+  },
+  "R37": {
+   "nnz": 104364,
+   "total_pairs": 161665,
+   "max_count": 1108,
+   "float32_exact": true
+  },
+  "R38": {
+   "nnz": 99220,
+   "total_pairs": 153221,
+   "max_count": 1081,
+   "float32_exact": true
+  },
+  "R39": {
+   "nnz": 94694,
+   "total_pairs": 145434,
+   "max_count": 1026,
+   "float32_exact": true
+  },
+  "R40": {
+   "nnz": 90247,
+   "total_pairs": 138278,
+   "max_count": 1049,
+   "float32_exact": true
+  },
+  "R41": {
+   "nnz": 86407,
+   "total_pairs": 131635,
+   "max_count": 961,
+   "float32_exact": true
+  },
+  "R42": {
+   "nnz": 82448,
+   "total_pairs": 125488,
+   "max_count": 1020,
+   "float32_exact": true
+  },
+  "R43": {
+   "nnz": 79116,
+   "total_pairs": 119753,
+   "max_count": 945,
+   "float32_exact": true
+  },
+  "R44": {
+   "nnz": 75641,
+   "total_pairs": 114389,
+   "max_count": 948,
+   "float32_exact": true
+  },
+  "R45": {
+   "nnz": 72597,
+   "total_pairs": 109403,
+   "max_count": 913,
+   "float32_exact": true
+  },
+  "R46": {
+   "nnz": 69779,
+   "total_pairs": 104789,
+   "max_count": 847,
+   "float32_exact": true
+  },
+  "R47": {
+   "nnz": 66978,
+   "total_pairs": 100461,
+   "max_count": 854,
+   "float32_exact": true
+  },
+  "R48": {
+   "nnz": 64544,
+   "total_pairs": 96425,
+   "max_count": 845,
+   "float32_exact": true
+  },
+  "R49": {
+   "nnz": 62053,
+   "total_pairs": 92665,
+   "max_count": 826,
+   "float32_exact": true
+  },
+  "R50": {
+   "nnz": 59650,
+   "total_pairs": 89131,
+   "max_count": 813,
+   "float32_exact": true
+  },
+  "R51": {
+   "nnz": 57610,
+   "total_pairs": 85811,
+   "max_count": 821,
+   "float32_exact": true
+  },
+  "R52": {
+   "nnz": 55348,
+   "total_pairs": 82695,
+   "max_count": 789,
+   "float32_exact": true
+  },
+  "R53": {
+   "nnz": 53643,
+   "total_pairs": 79781,
+   "max_count": 783,
+   "float32_exact": true
+  },
+  "R54": {
+   "nnz": 51907,
+   "total_pairs": 77061,
+   "max_count": 746,
+   "float32_exact": true
+  },
+  "R55": {
+   "nnz": 50242,
+   "total_pairs": 74490,
+   "max_count": 742,
+   "float32_exact": true
+  },
+  "R56": {
+   "nnz": 48628,
+   "total_pairs": 72093,
+   "max_count": 755,
+   "float32_exact": true
+  },
+  "R57": {
+   "nnz": 47201,
+   "total_pairs": 69843,
+   "max_count": 712,
+   "float32_exact": true
+  },
+  "R58": {
+   "nnz": 45813,
+   "total_pairs": 67735,
+   "max_count": 718,
+   "float32_exact": true
+  },
+  "R59": {
+   "nnz": 44448,
+   "total_pairs": 65768,
+   "max_count": 708,
+   "float32_exact": true
+  },
+  "R60": {
+   "nnz": 43125,
+   "total_pairs": 63907,
+   "max_count": 699,
+   "float32_exact": true
+  }
+ },
+ "total_nnz": 14559952,
+ "total_pairs": 28007049,
+ "service_word_checks_R01": {
+  "и": {
+   "id": 6,
+   "row_nnz": 10312,
+   "col_nnz": 9829
+  },
+  "а": {
+   "id": 22,
+   "row_nnz": 1100,
+   "col_nnz": 54
+  },
+  "в": {
+   "id": 5,
+   "row_nnz": 6054,
+   "col_nnz": 7192
+  },
+  "с": {
+   "id": 9,
+   "row_nnz": 3634,
+   "col_nnz": 2865
+  },
+  "о": {
+   "id": 28,
+   "row_nnz": 1417,
+   "col_nnz": 656
+  },
+  "у": {
+   "id": 50,
+   "row_nnz": 676,
+   "col_nnz": 668
+  },
+  "я": {
+   "id": 403,
+   "row_nnz": 188,
+   "col_nnz": 114
+  },
+  ",": {
+   "id": 99950,
+   "row_nnz": 14054,
+   "col_nnz": 19022
+  },
+  ".": {
+   "id": 99946,
+   "row_nnz": 9274,
+   "col_nnz": 13217
+  }
+ },
+ "seconds": 9.2
+}
