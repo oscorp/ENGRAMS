@@ -8,7 +8,56 @@
 
 This article is a map of the whole series. It has no code and very few formulas. It has one job: to show how ENGRAMS differs in kind from the familiar neural networks trained by backpropagation, and why that difference opens doors that large models keep shut. Each section ends with a pointer to the part where the topic is covered in full, with code, measurements and the dead ends we walked into.
 
+## In plain words
+
+This section is for readers who do not know the project's terms. No formulas. The more detailed text follows, and links like (P2) lead back here.
+
+### P1. What the model does
+
+The model reads text and learns to guess the next word. The large neural networks you may talk to in a chat learn the same thing. The difference is in how. A neural network adjusts its internal numbers billions of times until it guesses well. What those numbers mean cannot be read afterwards.
+
+My model adjusts nothing. It reads the whole Russian Wikipedia once, about 1.1 billion words, and **counts** which words stand near each other. Everything it knows is these counts, and any of them can be opened and read.
+
+### P2. Tables of counts
+
+The counts are kept in tables. The rows and columns of a table are the words themselves. The cell "cat → mouse" holds how many times "mouse" came after "cat".
+
+There are several tables, one per distance. The first holds words standing right next to each other. The second holds words one apart. And so on. Words are taken in their dictionary form: "walked" is written as "walk".
+
+One and the same table answers two questions. Read along a row, it tells what comes **after** a word. Read down a column, it tells what stands **before** it. No second count is needed.
+
+### P3. How the model guesses: intersection
+
+Suppose the beginning of a phrase is given. Each of its words looks into its table and names the words that usually stand at the right distance after it. This gives several lists of candidates, one from each word.
+
+The answer is a word that is **in every** list and ranks high in each. If even one word of the beginning has never been seen next to a candidate, the candidate drops out. So the model only proposes what it has actually seen in texts. I call this the **strict** mode.
+
+There is also a non-strict mode: there a missing meeting does not strike a candidate out, it only weakens it. Then the model sometimes finds good combinations that never occurred in the texts, but more often it produces nonsense. It is a research tool, not a way to answer.
+
+### P4. Frequent words must not win
+
+Words like "and", "in" and the comma stand next to almost everything. If the counts are simply added up, they win every vote. So each count is divided by how often the candidate occurs at all. After that the weight shows **how much more often than usual** the candidate appears next to a given word. A frequent word no longer gets an advantage just for being frequent.
+
+### P5. Memory: finding a similar place
+
+Besides the tables, the model has a memory of pieces of text. To guess a continuation, it can look in Wikipedia for places similar to the given beginning and see what came next there. It checks similarity in two ways.
+
+- **By meaning.** For each place a **cloud** is gathered: all the words that are usually said around its words. If the clouds of two places are similar, the places talk about the same thing even when the words differ. This lets the model build an answer from several places that are similar but not identical.
+- **Word for word.** The model looks for places where the last words match the given beginning exactly. The more words match in a row, the more reliable such a recollection is.
+
+The model chooses which way to use by itself. If the word-for-word match is long, it takes it. If it is short, it builds the answer by meaning.
+
+### P6. What comes next in the series
+
+This part is a map. Each following part covers one step: how I measure quality (part 2), how words and sentences are handled (parts 3–6), the tables (7–8), dividing by frequency (9–10), the intersection (11), clouds and memory (12–16), the best model as a whole (17). Every part opens with the same kind of plain-words section.
+
+---
+
+The detailed text follows.
+
 ## 1. The core idea
+
+*In plain words: P1.*
 
 A large language model is trained to predict the next token. Billions of weights are nudged by gradient descent until the model behaves like the tokens in the corpus. In effect, backpropagation **approximates the statistics of how tokens behave**. The statistics end up inside the model, but dissolved in the weights, where nobody can read them.
 
@@ -28,6 +77,8 @@ Everything in this series was computed on a single laptop.
 
 ## 2. The vocabulary is the feature space
 
+*In plain words: P2.*
+
 In a neural network a token becomes a vector of a few thousand numbers, and nobody knows what any one of them means. In ENGRAMS **the rows and columns of every matrix are the tokens themselves**. The cell "cat × mouse" holds how many times *mouse* followed *cat* at a given distance. Nothing else.
 
 Think of each token as a neuron and of each cell as the strength of a link between two neurons, and you get a network in which every neuron has a name. Three consequences follow.
@@ -44,6 +95,8 @@ Think of each token as a neuron and of each cell as the strength of a link betwe
 
 ### Rank matrices
 
+*In plain words: P2.*
+
 A window walks along the text. For every pair of words at distance r we add one to a cell of the matrix ΔF_r: the row is the earlier word, the column the later one. ΔF₁ knows the neighbours, ΔF₂ the words one apart, and so on up to ΔF₁₅ in our champion.
 
 ![A window walks the text and fills the rank matrices](../../figures/en/fig02_counting.gif)
@@ -51,6 +104,8 @@ A window walks along the text. For every pair of words at distance r we add one 
 A useful way to see a rank matrix is as a **residual connection between neurons with depth r**: it links a token not to its nearest neighbour but to the token r steps away. A model with R rank matrices is then a model of a neuron with R kinds of connections to other neurons, one per depth. The idea also has a hardware form. It is described in detail in Eurasian patent EA 044182 (claims 22–34): the memory is a crossbar of buses, one bus per object. Each crossing holds an artificial co-occurrence neuron: a counter that fires when a signal arrives on both buses at once and keeps the link separately for the forward and the backward direction. The matrix is symmetric, so half of it, a triangular "half-crossbar", is enough. Half-crossbars of different ranks are chained into sections, one section per distance: these are the rank matrices in hardware. The 2026 application includes the same scheme as claim 59, a device for the new methods. We have not tested this design in practice, and it may be of interest for neuromorphic and in-memory computing.
 
 ### B = Fᵀ: one matrix, two memories
+
+*In plain words: P2.*
 
 Raw sequence-memory matrices have a simple and very useful property. F₁ answers "what comes after this word?". Its transpose answers "what comes before this word?". No second count is needed: **B = Fᵀ**.
 
@@ -74,6 +129,8 @@ We have not studied the third way. It is in the patent claims, but there is not 
 
 ## 4. Strict and non-strict mode
 
+*In plain words: P3.*
+
 In ENGRAMS a zero in a matrix means exactly one thing: **there is no Hebbian link**. These words never occurred together at this distance. The mistake we made most often was to replace zero with a small number ε "so the logarithm does not blow up". Then "no link" turns into "a weak link", and the model starts seeing co-activations that never happened in the corpus.
 
 So the model has two modes.
@@ -93,6 +150,8 @@ The champion's numbers were obtained in strict mode, with one exception: the swi
 
 ## 5. Orthogonal normalization → PMI
 
+*In plain words: P4.*
+
 Raw counts predict badly: frequent words (*and*, *in*, the comma) sit next to everything and win every vote. The usual fix is to normalize matrix rows, dividing by the mass of the context word. We normalize **columns** instead, that is, at the candidate: each cell is divided by the candidate's total count.
 
 After that the cell "t × j" means the share of candidate j's occurrences that fall on context word t. A change that looks cosmetic has an exact meaning: the column-normalized cell multiplied by N/R_t is the **exponential of pointwise mutual information (PMI)**. PMI has an absolute zero: zero means the pair occurs exactly as often as it would under independence.
@@ -106,6 +165,8 @@ In our measurement column normalization gave 86.17% top-1 accuracy against 73.40
 → In depth: part 9 (normalization and PMI), part 10 (PMI without the counts).
 
 ## 6. Inference by geometric mean
+
+*In plain words: P3.*
 
 How do we turn the rows of the context words into a prediction? We multiply them element-wise, with exponents:
 
@@ -131,6 +192,8 @@ The formula has several equivalent readings, each useful in its own way.
 
 ## 7. Recall through clouds
 
+*In plain words: P5.*
+
 Besides the matrices, the model has a window memory: for each position in the corpus it stores a vector of its left context and a "bag" of the words that came next. The champion holds 3,654,081 windows.
 
 To recall a continuation we look for windows that resemble the query. Similarity is measured twice. First, by the dot product of the G vectors of the window and the query: how well the exact context matches. Second, by the cosine of their **clouds**. A cloud is the sum of matrix rows over all distances for the words in the past, a semantic field around the position. The cloud cosine is raised to the power β = 32, which sharply cuts windows with similar words but a different topic.
@@ -142,6 +205,8 @@ The prediction is the sum of the continuation bags of the best windows, weighted
 → In depth: part 12 (clouds), part 13 (window memory), part 14 (recall through clouds).
 
 ## 8. Recall through n-grams, and switching
+
+*In plain words: P5.*
 
 The second way to remember is to find places in memory where the last words of the context match the corpus verbatim, and let the words that followed there vote. The **match depth** is how many of the last words match in a row.
 

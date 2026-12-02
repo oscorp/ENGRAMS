@@ -9,7 +9,33 @@
 
 An ENGRAMS model is corpus statistics. Everything it knows it knows from text, and every prediction can be traced back to specific places in that text. So the corpus here is not "training data" that could be swapped for something similar: it is the model in raw form. This part describes where the text comes from, how it is prepared and why the preparation recipe is frozen.
 
+## In plain words
+
+This section is for readers who do not know the project's terms. No formulas. The detailed text with numbers follows, and links like (P2) lead back here.
+
+### P1. The text is the model
+
+My model knows only what it has read. It invents no rules; it counts which words stand near each other in real text. So the choice of text is not a preparation for training, it is the model itself in raw form. If the text has a mistake, the model will remember it.
+
+The text is the whole Russian Wikipedia, about two million articles. I downloaded it once and cut it into 584 pieces of about equal size, so that they can be handled one at a time. Anyone can download the same pieces and check that they match mine byte for byte.
+
+### P2. Cleaning the text
+
+Before the words are counted, the text is cleaned. Each cleaning step appeared after a specific breakage. For example, Wikipedia puts a stress mark in the first line of an article: «Компью́тер» ("computer"). The stress mark is a separate character, and the program stopped recognising the word. And in the most important place of the article, the definition. Now stress marks are removed. Other small things that broke the parsing are removed the same way: special spaces, words stuck together, rare characters.
+
+### P3. Why the cleaning must not change
+
+After cleaning, every word gets its number: an address in the text. Everything rests on these addresses: the model's memory, the exam questions from part 2. If the cleaning changes in even one place, somewhere one word becomes two, and all the addresses to the right shift. No error shows up: the memory simply starts pointing at other words, and the numbers stop meaning anything.
+
+So the rule is simple: the cleaning may change only together with a rebuild of everything that depends on it, and under a new version number.
+
+---
+
+The detailed text follows.
+
 ## 1. Where the text comes from
+
+*In plain words: P1.*
 
 The corpus is the Russian Wikipedia. The source is the official dump `ruwiki-latest-pages-articles.xml.bz2` from dumps.wikimedia.org, i.e. the latest dump at the time of download. The dump was downloaded on 29.12.2025: the file `ruwiki-dump.xml.bz2` (5.79 GB) was created at 12:33 and finished at 12:59 that day. The script downloads the `latest` link, so the release date is not in the file name; it was recovered from the content: the latest edit in the dump is dated 21.12.2025 14:26 UTC. So this is the December 2025 release, with articles as of 21.12.2025.
 
@@ -32,6 +58,8 @@ The article count varies 27-fold at nearly equal size, so in the first fragments
 Wikipedia text is licensed under CC BY-SA 4.0. The fragment manifest (name, size, md5, article count, first title) is in `data/corpus/corpus_manifest_v3.json`. With the md5 sums anyone who rebuilds the corpus can check that they got the same files. The ready fragments are downloaded into a clone with `python scripts/fetch_data.py --what corpus` (from Hugging Face) and checked against the manifest with `python scripts/part03/check_manifest.py`; paths and run order: [`docs/DATA_PATHS.md`](../../DATA_PATHS.md).
 
 ## 2. Preparation: five steps
+
+*In plain words: P2.*
 
 Before lemmatisation every line goes through the same recipe:
 
@@ -56,6 +84,8 @@ Each step fixes a specific breakage.
 The recipe code with examples is `scripts/part03/preprocess_v3.py` (run with `--demo` to see each step).
 
 ## 3. Why the recipe is frozen
+
+*In plain words: P3.*
 
 After preparation the text becomes a stream of objects, lemmas and punctuation marks (part 4). Every object has a **coordinate**: the fragment number and the position in the stream. Everything else rests on these coordinates: memory windows (part 13), the task set (part 2), sentence boundaries.
 

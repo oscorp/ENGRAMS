@@ -8,7 +8,44 @@
 
 A number in this series means something only if you know how it was obtained. The most expensive mistakes of the project were mistakes of measurement, not of the model: numbers without a mode label, results compared across different task sets, measuring something other than what was intended. This part describes how a measurement is set up and which rule appeared after each such mistake. All later parts rely on it.
 
+## In plain words
+
+This section is for readers who do not know the project's terms. No formulas. The detailed text with numbers follows, and links like (P2) lead back here.
+
+### P1. An exam for the model
+
+The model learns to guess the next word. To find out how well it does that, I give it an exam. I take a piece of 30 words from Wikipedia and ask: which word comes next? The model gives a ranked list of answers. Only the answer in first place counts. The share of such correct answers is the main number of the series: "20 out of 100" means the model guessed 20 tasks out of 100 on the first try.
+
+The exam has 300 tasks. They come from random places in one piece of Wikipedia and are always the same, so that results of different versions of the model can be compared.
+
+### P2. An exam with a crib sheet and without
+
+The model has a memory: it remembers the places in the text it has read. An exam question also comes from Wikipedia, so its place may be in memory. That is why there are two kinds of exam.
+
+- **With a crib sheet.** The place of the question is in memory. This checks whether the model can find and use what it knows. I make decisions by this kind.
+- **Without a crib sheet.** The place of the question and everything around it is cut out of memory. This checks what the model does on unfamiliar text.
+
+Every number in the series is marked with the kind of exam. A number without the mark means nothing: one and the same mechanism can give 30 out of 100 without the crib sheet and 90 out of 100 with it.
+
+### P3. Meaningful words and function words
+
+Guessing a comma or "in" is easier than guessing "zone" or "river". Looking only at the overall number, a model that is good at function words can look better than a model that understands meaning. So I always give two numbers: over all tasks and separately over meaningful words.
+
+### P4. Where chance ends
+
+One task out of 300 is a third of a percent. If a new version of the model guessed one more task, that may be chance. So I do not count a gain of less than two tasks. And two more rules: what counts as success I write down **before** the measurement, not choose after it. If a method has a setting, it is tuned on one half of the tasks and the result is shown on the other.
+
+### P5. Zero means "never"
+
+In the model's tables a zero means: these words have never stood near each other. It is tempting to put a small number in place of the zero so that the formulas do not break. But then "never" turns into "sometimes", and the model starts to believe in combinations that never occurred in the texts. I do not do this anywhere, except in a separate mode that is switched on deliberately for research.
+
+---
+
+The detailed text follows.
+
 ## 1. The task
+
+*In plain words: P1.*
 
 The model gets 30 consecutive lemmas and must predict the next one. For example, task no. 9 of our set:
 
@@ -29,6 +66,8 @@ Lemmas in this tokenizer version are alphabetic tokens. Punctuation marks are fu
 
 ## 2. Two modes: leak and gen
 
+*In plain words: P2.*
+
 An ENGRAMS model is co-occurrence matrices plus a **window memory**: for every corpus position it stores the context and what came next. The memory is the trained model. So a "held-out test" in the usual sense means something different here, and there are two measurement modes.
 
 ![Leak and gen modes](../../figures/en/p2_fig02_leak_gen.png)
@@ -42,6 +81,8 @@ There is also a trap. Windows are excluded by the filter "distance to the task i
 
 ## 3. Content and function targets
 
+*In plain words: P3.*
+
 Of the 300 tasks, 144 have a content word as the target and 156 a function word: a punctuation mark or a word from a short list of function words: prepositions, conjunctions, pronouns, particles, the verbs «быть», «мочь», «стать», «являться» (be, can, become, be/serve as) and a few adverbs like «уже» and «ещё» (already, still). The list is in the task selection script. Overall accuracy says more about function words than about meaning.
 
 ![Overall accuracy and accuracy on content words](../../figures/en/p2_fig04_content.png)
@@ -49,6 +90,8 @@ Of the 300 tasks, 144 have a content word as the target and 156 a function word:
 So we report both cuts. The figure shows why. Composition via the G vector on leak gives 92.00 % overall and **100 %** on content words. Recall by n-grams, on the contrary, is weaker on content words (92.36 %) than on average (94.00 %). A single overall number does not show this difference, and the choice between the mechanisms would have been made wrongly.
 
 ## 4. Noise: what one task is worth
+
+*In plain words: P4.*
 
 One task is worth 100/N percentage points. On 300 tasks that is 0.33 points, on 150 it is 0.67. **A gain of less than two tasks cannot be told apart from noise**, and we do not count it.
 
@@ -71,6 +114,8 @@ The same rule covers **matching the query and the memory**. The G vector is comp
 We know the cost of a mismatch from measurements (part 13): a different context boundary in query and memory gives 22.54 % instead of 53.87 %; a different rank limit (60 in memory, 15 in the query) gives 41.55 % instead of 53.52 %.
 
 ## 6. Rule 0: zero is not a small number
+
+*In plain words: P5.*
 
 In ENGRAMS strict mode, a zero in a matrix means **there is no Hebbian link**. Replacing zero with a small number (`+1e-10`, `max(x, tiny)`, "so that the log does not fail") turns "no link" into "a weak link" and creates joint activations that never occurred in the corpus. This changes both the set of candidates and their order.
 

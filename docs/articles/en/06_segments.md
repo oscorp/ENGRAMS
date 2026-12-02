@@ -8,7 +8,41 @@
 
 In parts 3–5 I described where the text comes from, how it becomes a stream of lemmas and why the unit is a lemma. This part closes the "data and objects" block. It answers a question that comes before any counting: are two words at distance d a pair or not?
 
+## In plain words
+
+This section is for readers who do not know the project's terms. No formulas. The detailed text with numbers follows, and links like (P2) lead back here.
+
+### P1. Which words count as neighbours
+
+The model learns by counting pairs of words: which word stands one, two, three places after another. Before counting, it must be decided which pairs count at all.
+
+Take the text «Она шла по улице, а он стоял у окна. Был вечер.» ("She walked down the street, and he stood by the window. It was evening."). The words "window" and "evening" stand next to each other, with one full stop between them. But they come from different sentences, and there is no link in meaning between them. If such pairs are counted, rubbish gets into the tables: chance neighbours from neighbouring sentences.
+
+So the text is cut into pieces, and pairs are counted only inside one piece. The question is where to cut.
+
+### P2. Where to cut: at the full stop or at every comma
+
+I tried several rules. First I did not cut at all, and the tables had rubbish. Then I cut at the end of a sentence. Then at every punctuation mark, including commas and brackets. In the end I came back to the end of a sentence: full stop, question mark, exclamation mark, ellipsis.
+
+Why not at every comma. The pieces between commas are very short, under five words on average. Then hardly any pairs remain at long distances, while my best model looks 15 words back. With sentence-long pieces ten times more long-distance pairs remain.
+
+### P3. What to do with the mark itself
+
+A punctuation mark stands on the border. It can be thrown away. It can be taken as closing the piece. Or it can be made a "hinge": the mark is the last member of one piece and at the same time the first member of the next. Then the mark itself can be an answer, while pairs "word before the mark → word after the mark" do not arise.
+
+I chose the hinge. A measurement showed why: if the mark is thrown away and it stands right before the word to be guessed, that word is left with no pairs at all, and the model stays silent.
+
+### P4. What the new measurement showed
+
+I compared the rules on one and the same simple model. If the voice of distant words weakens with distance, the rules hardly differ: the near words decide, and almost all near pairs survive under any rule. If it does not weaken, borders help noticeably. The sentence border matters where the model looks far back: in the memory that searches for similar pieces of text.
+
+---
+
+The detailed text follows.
+
 ## 1. The question that comes before any counting
+
+*In plain words: P1.*
 
 The rank matrix ΔF_d counts how many times lemma j stands exactly d positions after lemma i. I will cover rank matrices in detail in part 7. Here only one thing matters: before counting, I have to decide which pairs are counted at all.
 
@@ -21,6 +55,8 @@ The answer decides what goes into every matrix. It cannot be changed later witho
 *Fig. 1. Pairs at distances 1–3 in a two-sentence example under three rules. Pairs are computed by `pair_positions` from `scripts/part06/segments.py`; the lemmas of the example are written by hand.*
 
 ## 2. How the rule changed
+
+*In plain words: P2.*
 
 I went round a circle and came back to the sentence boundary, but with a different understanding of why it is needed.
 
@@ -38,6 +74,8 @@ I went round a circle and came back to the sentence boundary, but with a differe
 The second reason is segment length, covered in section 4. With a boundary at every mark, segments are very short and the far ranks are almost empty.
 
 ## 3. What to do with the mark itself: drop, close, hinge
+
+*In plain words: P3.*
 
 Once the boundary is on a mark, one has to decide what to do with the mark itself. I considered three modes:
 
@@ -60,6 +98,8 @@ I chose hinge. A punctuation mark takes part both as a source and as a target: a
 Back then I chose by the number of pairs and by reasoning. Now the choice is also confirmed by prediction quality (section 6).
 
 ## 4. What segments come out
+
+*In plain words: P2.*
 
 A new measurement on chunk 2 (1,815,018 tokens) with the same `pair_positions`, ranks 1–30. Segment length is counted without the marks themselves.
 
@@ -88,6 +128,8 @@ Two versions of the rank matrices built on all 584 chunks, from my reports:
 Rank 1 matches exactly: 44,602,286 non-zeros in both versions. That is how it should be: with a hinge, adjacent tokens form a pair under any set of boundaries. For me this is a check that the segmentation did not drift. Building the sentence-boundary version took 16 minutes: 584 chunks, 20.0 billion pairs. The limit of 60 ranks was chosen by sentence length: according to my report, the 99th percentile of sentence length is 56 tokens. On chunk 2 a segment between end-of-sentence marks is at most 70 tokens long in 99% of cases (table in section 4): this also includes lists and tables that have no full stops.
 
 ## 6. A new measurement: the same predictor under different rules
+
+*In plain words: P4.*
 
 The archive had no direct comparison of the rules on one and the same model. I moved to the sentence boundary based on measurements of the full model with window memory (section 2). So for this part I made a separate measurement on chunk 2.
 

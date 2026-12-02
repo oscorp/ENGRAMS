@@ -10,13 +10,47 @@ In part 4 I showed how a line of text becomes a stream of lemmas. This part is a
 
 **What I call the champion.** In this series the champion is the pipeline that produced the highest metrics: rank matrices, double normalisation, window memory and switching by match depth. It appeared only after I moved to lemmas. When I was working with BPE, this pipeline did not exist yet. So every BPE number in this part was obtained with a single matrix and the vector G, and reproducing the champion on BPE is an open question worth working on.
 
+## In plain words
+
+This section is for readers who do not know the project's terms. No formulas. The detailed text with numbers follows, and links like (P2) lead back here.
+
+### P1. What pieces to cut text into
+
+The model counts which pieces of text stand near each other. But what is a piece? It can be a whole word in its dictionary form, as in part 4. It can be a piece of a word: that is what large neural networks do, they cut «Тобольска» ("of Tobolsk") into «Тоб», «оль» and «ска». It can be a syllable. The counting itself works with any pieces. The choice of piece is an engineering decision, and it has to be checked by measurement.
+
+### P2. I started with pieces of words
+
+At first I worked with pieces of words, like neural networks. The numbers there were even higher than later on words. But they cannot be compared. Almost every third piece continues a word already begun. Guessing «оль» after «Тоб» is much easier than guessing the whole next word, yet it counts the same. Besides, the tasks, the text and the vocabulary size were different then.
+
+### P3. Why I moved to words
+
+The main reason is meaning. Meaning appears at the borders of words, not inside them. A vector of a whole word can be assembled from its pieces, but in such vectors antonyms turned out no farther apart than synonyms: the vector reflects the surroundings a word stands in, not what it means. And accuracy on pieces did not tell whether the model understands words. On words both troubles go away.
+
+There is a price. A word in its dictionary form does not say which case to put it in, and rare names do not fit in the vocabulary (part 4).
+
+### P4. Syllables: an attempt to shrink the vocabulary
+
+Syllables sit between a word and a piece: the border is natural, and the vocabulary could be small. I checked the main thing: is one word recognised in its different forms by shared syllables? Before counting I wrote down the threshold: at least 60 syllables in 100 must be shared. The result was under 57. The ending rebuilds the syllables at the end of a word: «Тобольск» and its forms share only the first syllable. So I rejected syllables. But the check is worth repeating after first removing names and titles from the vocabulary.
+
+### P5. How much text to gather statistics over
+
+One more lesson: it matters over what stretch of text the statistics are gathered. For a long time I stretched it up to a whole article and waited for a gain. What worked best was different: counting pairs only inside a sentence and the stretches between punctuation marks. Details in part 6.
+
+---
+
+The detailed text follows.
+
 ## 1. The method does not depend on the unit
+
+*In plain words: P1.*
 
 For ENGRAMS an object is just an id in a stream. Co-occurrence matrices, normalisations, the vector G, window memory and switching work with any ids: lemmas, word forms, BPE tokens, WordPiece, SentencePiece, characters, bytes. Nothing in the method requires an id to be a word.
 
 So the choice of unit is an engineering decision, not a principle, and it has to be justified by measurement. Below are the measurements I have, and an honest list of those I do not.
 
 ## 2. I started with BPE
+
+*In plain words: P2.*
 
 Until March 2026 all my work used BPE. I trained the byte-level BPE tokenizer myself: 32,000 tokens in the model, 32,041 ids in total with the service ones. It is published as `data/tokenizer_bpe/tokenizer.json`; it is the very file on which I built the matrix and ran the measurement in December 2025.
 
@@ -45,6 +79,8 @@ Some of these numbers already appeared in the table of part 1. I will go through
 
 ## 3. Why these 16–19% cannot be compared with lemmas
 
+*In plain words: P2.*
+
 My first honest point on lemmas, after rebuilding the data as described in part 3: **13.20% at first place** with context 30 (one matrix, 750 positions, chunk 1). With BPE at context 30 it was 16.0%. A gap of 2.8 points, and at first sight BPE wins. But the two numbers were obtained differently, in four ways.
 
 **The unit.** I scored per token, not per word. To see how much this matters, I counted, on chunk 2 of the v3 corpus with the same tokenizer, how many tokens continue a word that has already started:
@@ -69,6 +105,8 @@ So the 2.8 points do not say that BPE is better. I have not compared BPE and lem
 
 ### The length over which statistics are collected
 
+*In plain words: P5.*
+
 There is one more reason why the first lemma metrics were low, and it is one of the most important. While I worked with BPE, I thought little about the semantic length over which to collect statistics: a phrase between punctuation marks, a sentence, a paragraph, a section or a whole article. By its nature BPE does not see that text is divided by punctuation: the marks become part of long BPE tokens.
 
 After the move to lemmas this question came up at once. At first I built co-occurrence matrices over a short distance d, and then made d longer and longer, because I expected the metric to grow with the length. If memory serves, the maximum length was a whole article. But the decay of weights with d by the power of 5 when the matrix is written really affects only the weights of frequent tokens: they occur next to almost everything, their contribution accumulates over long distances, and they get an extra boost in the distribution. This lowered the metrics even further.
@@ -76,6 +114,8 @@ After the move to lemmas this question came up at once. At first I built co-occu
 So in the end I moved to a semantic length: the stretch of text between punctuation marks and the sentence. It was at this length that the metrics turned out highest. When I rebuilt the data for v3, the requirement was already written down explicitly: matrices are built over stretches between punctuation marks. I have no exact figures for each distance d from those early runs, so here I give only the conclusion.
 
 ## 4. Why I did not go back to BPE, although I wanted to
+
+*In plain words: P3.*
 
 The temptation was strong. With BPE, @1 was at first higher than with lemmas. And BPE does not have a problem that lemmas keep: BPE gives the needed word form directly. If @1 is high, the output is a finished word in the right case, while a lemma still has to be turned back into a form.
 
@@ -108,6 +148,8 @@ These are observations from March 2026, still on BPE. They are not an argument f
 The same result explains why, in the leak / gen pair of modes from part 2, leak is in fact no leak at all. The geometric mean zeroes everything that the matrix's knowledge does not support: the model can produce only what is recorded in it. Mowgli, who was never taught to light a fire, cannot light one. In the same way, a model cannot predict what it has never seen. So the task window being in memory is not a hint but the condition of the test: leak checks whether the model can find and use what it knows, and gen checks what it can do when the exact knowledge is not in memory.
 
 ## 6. Syllables: can the vocabulary shrink to BPE size?
+
+*In plain words: P4.*
 
 Syllables are essentially a reincarnation of BPE: a unit smaller than a word, but with a natural boundary set by phonetics rather than by frequencies. In summer 2026 I checked whether splitting into syllables could bring the vocabulary down to BPE size, and at the same time let a proper name in different cases do without a separate entry for each form.
 

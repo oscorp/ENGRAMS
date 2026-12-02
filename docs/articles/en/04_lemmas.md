@@ -9,7 +9,37 @@
 
 In part 3 the corpus became 584 fragments of prepared text. The model does not work with text but with a stream of ids: each id is an object, and every ENGRAMS matrix counts how often one object stands at a given distance from another. This part is about what counts as an object, how a line becomes ids, how many entries the vocabulary has and what its limit costs.
 
+## In plain words
+
+This section is for readers who do not know the project's terms. No formulas. The detailed text with numbers follows, and links like (P2) lead back here.
+
+### P1. A word in its dictionary form
+
+The model counts which words stand near each other. But in Russian a word has many forms: «год», «года», «году», «годом» (all forms of "year"). If they are counted separately, the statistics of one word scatter over a dozen cells, and each gets little. So every word is first brought to its dictionary form: «году» becomes «год». The dictionary form is called a **lemma**. Punctuation marks are counted too: the comma and the full stop take part just like words.
+
+### P2. A vocabulary of a hundred thousand cells
+
+Each lemma gets a number: the more frequent the word, the smaller the number. "in" is 5, "and" is 6, "year" is 7. There are about a hundred thousand cells in all. Wikipedia has far more words, mostly rare names and surnames. Everything that did not fit is written with one common mark, "unknown word". About 5 places in 100 are like that.
+
+### P3. An unknown word holds its place
+
+Earlier a rare word was simply thrown away. Then two words with a rare name between them became neighbours, and the model counted distances wrongly. Now the rare word's place holds the "unknown word" mark. The distances are kept. But the model never offers the mark itself as an answer, otherwise it would take the top places: it is the most frequent "object" after the comma and the full stop.
+
+### P4. Small words matter
+
+The old version of the vocabulary had a filter "word longer than one letter". It threw out «и», «а», «с», «о», «у», «я» ("and", "but", "with", "about", "at", "I"). Yet these are the most important function words: they hold the structure of a phrase. Now the vocabulary is not saved until it contains the full list of function words.
+
+### P5. What counts as a correct answer
+
+An answer counts only if the model named exactly the word that stands in the text. "City" instead of "town" is a miss, even if the phrase stays correct. So the numbers of the series are a strict estimate: in fact the model guesses by meaning more often than the numbers show. There is no reliable way yet to count answers by meaning.
+
+---
+
+The detailed text follows.
+
 ## 1. What an object is
+
+*In plain words: P1, P2.*
 
 **An object is a lemma (the dictionary form of a word) or a punctuation mark.** Russian «году», «года», «годом» (forms of "year") are one object «год». Word forms are merged, so the statistics of a lemma are collected from all its forms, and a vocabulary of 100,000 entries covers far more text than a vocabulary of forms of the same size. For Russian, with its rich inflection, this matters a lot.
 
@@ -57,6 +87,8 @@ This contradicts the main rule of v3, keeping distances (section 6). It holds fo
 
 ## 4. The vocabulary: how many words and at what cost
 
+*In plain words: P2.*
+
 The vocabulary was built in one pass over all 584 fragments (`lemma_tokenizer_v3.py`, 6 processes, 7 h 22 min):
 
 | step | lemmas |
@@ -74,6 +106,8 @@ The distribution is steep. The thousand most frequent objects make up **64.3 %**
 Why not take a bigger vocabulary? The tail of 1.7 million lemmas seen at least 5 times is mostly proper names. What it contains and why growing the vocabulary does not close it is the subject of part 18.
 
 ## 5. Function words are not noise
+
+*In plain words: P4.*
 
 The previous vocabulary version (v2) had the filter `len(token.text) > 1`: only alphabetic tokens longer than one character went into the vocabulary. It was meant against noise, and it threw out «и» (and), «а» (but/whereas), «с» (with), «о» (about), «у» (at), «я» (I). They were absent from the v2 stream and from the matrices. A whole line of research on connectives and operators («и», «а», «или» — or) could not be tested.
 
@@ -93,6 +127,8 @@ The cost is 136 single letters in the vocabulary (initials, Latin letters). Extr
 Function words carry structure, and it shows directly in the counts. In the distance-1 neighbourhood matrix «а» has 44,233 distinct right neighbours and only 7,975 distinct left ones. «А» almost always opens a segment after a comma, so there is hardly anyone to its left in the same segment. The asymmetry of row and column is the word's syntactic role written in numbers (segments are covered in part 6).
 
 ## 6. `[UNK]` holds a place but does not vote
+
+*In plain words: P3.*
 
 ![v2 versus v3](../../figures/en/p4_fig03_v2_v3.png)
 
@@ -120,6 +156,8 @@ Lemmatisation merges forms, so in the lemma stream «нового дома» and
 The stream lengths must match: on a mismatch the fragment is not saved and the build fails. Result: 584 of 584 fragments synchronous, 1,080,086,644 objects, 85,527,922 sentences, 7 h 50 min on 6 processes.
 
 ## 8. What counts as a hit
+
+*In plain words: P5.*
 
 Every number in the series is an **exact lemma match**: the model predicted «город» (city) and the text has «город». Forms are merged by lemmatisation, synonyms are not: «город» instead of «посёлок» (settlement) is a miss, even if the sentence stays correct.
 
