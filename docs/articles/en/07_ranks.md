@@ -229,7 +229,7 @@ These matrices did not enter the champion. Here they illustrate a general rule: 
 
 ### Not measured
 
-- Ranks against a flat matrix in the July conditions (training on 20 chunks, test on another chunk) with weights. This contradiction of section 2 should be closed at full scale. The script for it is ready (section 9).
+- Ranks against a flat matrix in the July conditions (training on 20 chunks, test on another chunk) with weights. This contradiction of section 2 should be closed at full scale. The script for it is ready (section 9). **Measured in part 8** (training on chunks 10–19, test on chunk 2): ranks 21.42 % against 11.88 % for the flat matrix, backwards via B 21.28 %.
 - A depth curve on the champion with a step of one rank. There are only three points now: 30, 45 and 60.
 - The two-sided check on full window memory. My forecast is that on the full corpus it should help on new text too.
 

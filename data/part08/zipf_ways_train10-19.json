@@ -1,0 +1,254 @@
+{
+ "meta": {
+  "script": "scripts/part08/zipf_ways.py",
+  "split": "train chunks 10-19, test chunk 2",
+  "tokens_test_chunk": 1815018,
+  "rule": "sentence end (4 marks), hinge",
+  "R": 15,
+  "weight": "(1/d)^z, d = 1 for the adjacent word",
+  "peak": "row for distance r = L2(sum_d (1/(1+|d-r|))^s * dF_d), d in r±5, 1..30",
+  "normalisation": "L2 by rows only",
+  "tasks": 2820,
+  "seconds": 1131.0
+ },
+ "results": {
+  "way1_matrix_only z=0": {
+   "n": 2820,
+   "acc1": 11.21,
+   "acc10": 45.21,
+   "word_n": 1862,
+   "word_acc1": 0.0
+  },
+  "way1_matrix_query z=0": {
+   "n": 2820,
+   "acc1": 11.21,
+   "acc10": 45.21,
+   "word_n": 1862,
+   "word_acc1": 0.0
+  },
+  "way2_sum z=0": {
+   "n": 2820,
+   "acc1": 13.51,
+   "acc10": 50.35,
+   "word_n": 1862,
+   "word_acc1": 3.11
+  },
+  "way2_prod_soft z=0": {
+   "n": 2820,
+   "acc1": 12.98,
+   "acc10": 46.88,
+   "word_n": 1862,
+   "word_acc1": 3.11
+  },
+  "way2_prod_strict z=0": {
+   "n": 2820,
+   "acc1": 12.98,
+   "acc10": 46.6,
+   "word_n": 1862,
+   "word_acc1": 3.17
+  },
+  "way1_matrix_only z=0.5": {
+   "n": 2820,
+   "acc1": 11.45,
+   "acc10": 46.38,
+   "word_n": 1862,
+   "word_acc1": 0.16
+  },
+  "way1_matrix_query z=0.5": {
+   "n": 2820,
+   "acc1": 11.84,
+   "acc10": 48.12,
+   "word_n": 1862,
+   "word_acc1": 0.54
+  },
+  "way2_sum z=0.5": {
+   "n": 2820,
+   "acc1": 15.04,
+   "acc10": 54.08,
+   "word_n": 1862,
+   "word_acc1": 4.73
+  },
+  "way2_prod_soft z=0.5": {
+   "n": 2820,
+   "acc1": 14.26,
+   "acc10": 48.62,
+   "word_n": 1862,
+   "word_acc1": 4.51
+  },
+  "way2_prod_strict z=0.5": {
+   "n": 2820,
+   "acc1": 13.87,
+   "acc10": 47.73,
+   "word_n": 1862,
+   "word_acc1": 4.73
+  },
+  "way1_matrix_only z=1": {
+   "n": 2820,
+   "acc1": 12.45,
+   "acc10": 47.48,
+   "word_n": 1862,
+   "word_acc1": 1.99
+  },
+  "way1_matrix_query z=1": {
+   "n": 2820,
+   "acc1": 14.08,
+   "acc10": 52.02,
+   "word_n": 1862,
+   "word_acc1": 3.76
+  },
+  "way2_sum z=1": {
+   "n": 2820,
+   "acc1": 18.19,
+   "acc10": 56.42,
+   "word_n": 1862,
+   "word_acc1": 8.22
+  },
+  "way2_prod_soft z=1": {
+   "n": 2820,
+   "acc1": 15.71,
+   "acc10": 52.38,
+   "word_n": 1862,
+   "word_acc1": 6.07
+  },
+  "way2_prod_strict z=1": {
+   "n": 2820,
+   "acc1": 14.75,
+   "acc10": 49.01,
+   "word_n": 1862,
+   "word_acc1": 5.8
+  },
+  "way1_matrix_only z=2": {
+   "n": 2820,
+   "acc1": 12.3,
+   "acc10": 49.01,
+   "word_n": 1862,
+   "word_acc1": 3.6
+  },
+  "way1_matrix_query z=2": {
+   "n": 2820,
+   "acc1": 20.39,
+   "acc10": 56.49,
+   "word_n": 1862,
+   "word_acc1": 13.59
+  },
+  "way2_sum z=2": {
+   "n": 2820,
+   "acc1": 21.42,
+   "acc10": 57.87,
+   "word_n": 1862,
+   "word_acc1": 14.77
+  },
+  "way2_prod_soft z=2": {
+   "n": 2820,
+   "acc1": 19.68,
+   "acc10": 57.16,
+   "word_n": 1862,
+   "word_acc1": 11.39
+  },
+  "way2_prod_strict z=2": {
+   "n": 2820,
+   "acc1": 16.74,
+   "acc10": 51.28,
+   "word_n": 1862,
+   "word_acc1": 8.43
+  },
+  "way1_matrix_only z=3": {
+   "n": 2820,
+   "acc1": 10.6,
+   "acc10": 49.11,
+   "word_n": 1862,
+   "word_acc1": 4.35
+  },
+  "way1_matrix_query z=3": {
+   "n": 2820,
+   "acc1": 21.45,
+   "acc10": 56.91,
+   "word_n": 1862,
+   "word_acc1": 15.47
+  },
+  "way2_sum z=3": {
+   "n": 2820,
+   "acc1": 21.6,
+   "acc10": 58.51,
+   "word_n": 1862,
+   "word_acc1": 15.52
+  },
+  "way2_prod_soft z=3": {
+   "n": 2820,
+   "acc1": 21.28,
+   "acc10": 59.11,
+   "word_n": 1862,
+   "word_acc1": 14.5
+  },
+  "way2_prod_strict z=3": {
+   "n": 2820,
+   "acc1": 19.36,
+   "acc10": 54.96,
+   "word_n": 1862,
+   "word_acc1": 11.92
+  },
+  "way1_matrix_only z=5": {
+   "n": 2820,
+   "acc1": 9.4,
+   "acc10": 48.72,
+   "word_n": 1862,
+   "word_acc1": 4.62
+  },
+  "way1_matrix_query z=5": {
+   "n": 2820,
+   "acc1": 21.38,
+   "acc10": 57.16,
+   "word_n": 1862,
+   "word_acc1": 15.63
+  },
+  "way2_sum z=5": {
+   "n": 2820,
+   "acc1": 21.56,
+   "acc10": 57.77,
+   "word_n": 1862,
+   "word_acc1": 15.68
+  },
+  "way2_prod_soft z=5": {
+   "n": 2820,
+   "acc1": 21.77,
+   "acc10": 58.12,
+   "word_n": 1862,
+   "word_acc1": 15.79
+  },
+  "way2_prod_strict z=5": {
+   "n": 2820,
+   "acc1": 21.49,
+   "acc10": 57.84,
+   "word_n": 1862,
+   "word_acc1": 15.25
+  },
+  "way2_prod_scalar z=2": {
+   "n": 2820,
+   "acc1": 12.98,
+   "acc10": 46.7,
+   "word_n": 1862,
+   "word_acc1": 3.17
+  },
+  "way2_prod_scalar z=5": {
+   "n": 2820,
+   "acc1": 12.91,
+   "acc10": 46.77,
+   "word_n": 1862,
+   "word_acc1": 3.17
+  },
+  "way3_peak s=3 z=0": {
+   "n": 2820,
+   "acc1": 13.37,
+   "acc10": 49.72,
+   "word_n": 1862,
+   "word_acc1": 2.95
+  },
+  "way3_peak s=3 z=2": {
+   "n": 2820,
+   "acc1": 21.17,
+   "acc10": 57.66,
+   "word_n": 1862,
+   "word_acc1": 14.02
+  }
+ }
+}

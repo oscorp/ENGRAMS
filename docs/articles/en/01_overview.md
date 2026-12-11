@@ -238,7 +238,7 @@ How to read the numbers. Almost everywhere they are **top-1 accuracy** (@1): the
 
 | what was tested | result | setup | details |
 |---|---|---|---|
-| Zipf exponent z in a single matrix, weights 1/(d+1)^z | of z = 0.1, 0.5, 5 and 10, **z = 5** was best. At z = 0.1 and 0.5 accuracy drops roughly by half, at z = 10 by 2–3 %. The reports we found keep only these estimates, not a table per z | BPE, 32,041 tokens; trained on 200–400 MB of Wikipedia; 1,000 held-out positions | part 8 |
+| Zipf exponent z in a single matrix, weights 1/(d+1)^z | of z = 0.1, 0.5, 5 and 10, **z = 5** was best. At z = 0.1 and 0.5 accuracy drops roughly by half, at z = 10 by 2–3 %. The reports we found keep only these estimates, not a table per z. **Revised in part 8:** the matrices of this grid were counted on different data; on the same matrices accuracy reaches a plateau from z = 2–3, and z = 5 lies on the plateau | BPE, 32,041 tokens; trained on 200–400 MB of Wikipedia; 1,000 held-out positions | part 8 |
 | Geometric mean with an exponent that depends on context length | @1 from 15.0 % (context 3) to 19.3 % (context 1,000), top-10 about 46 %. The best exponent falls with length as a hyperbola; of four fits the hyperbola is the most accurate (RMSE 0.11 against 0.34–4.39) | same setup, 12 context lengths | part 11 |
 | Column normalization (at the candidate) against row normalization | **86.17 % against 73.40 %** | vector G in window memory, leak, content words, length 15 | part 9 |
 | Double normalization: columns first, then rows | on gen, column-only lost to row-only (33.77 % against 35.71 %); double normalization was adopted as the best | gen | part 9 |

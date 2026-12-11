@@ -31,7 +31,8 @@ The project is published in 19 parts. Each part adds working code to this reposi
 | 5 | [Why lemmas, and not BPE or syllables](docs/articles/en/05_units.md) | published |
 | 6 | [Segments and pairs: where a link ends](docs/articles/en/06_segments.md) | published |
 | 7 | [Rank matrices and B = Fᵀ: one matrix per distance](docs/articles/en/07_ranks.md) | published |
-| 8–10 | Zipf weights, normalization → PMI, PMI without counts | planned |
+| 8 | [Zipf weights: how much quieter far words should be](docs/articles/en/08_zipf.md) | published |
+| 9–10 | Normalization → PMI, PMI without counts | planned |
 | 11–17 | Geometric mean, clouds, window memory, recall, n-grams, switching, the champion end to end | planned |
 | 18–19 | Vocabulary: general words vs names; results and open directions | planned |
 
@@ -50,7 +51,7 @@ In Jupyter: `%pip install -r requirements.txt`, then `!python …` for each comm
 
 | part | command |
 |---|---|
-| 1–7, figures | `python docs/figures/make_part01_figures.py` … `make_part07_figures.py` |
+| 1–8, figures | `python docs/figures/make_part01_figures.py` … `make_part08_figures.py` |
 | 2, the working 300 tasks | `python scripts/part02/select_tasks.py` |
 | 3, corpus | `python scripts/fetch_data.py --what corpus`, check `python scripts/part03/check_manifest.py` |
 | 3, line preparation | `python scripts/part03/preprocess_v3.py --demo` |
@@ -58,6 +59,7 @@ In Jupyter: `%pip install -r requirements.txt`, then `!python …` for each comm
 | 5, BPE and syllables | `python scripts/part05/bpe_continuation_share.py`, `python scripts/part05/probe_syllab_check_v1.py`, `python scripts/part05/bpe_g_baseline.py`, syllable scripts in `scripts/part05/syllab/` |
 | 6, segments and pairs | `python scripts/part06/segments.py`, `python scripts/part06/count_pairs.py`, `python scripts/part06/boundary_rules_quality.py --n-tasks 3000 --query rule` |
 | 7, rank matrices and B = Fᵀ | `python scripts/part07/fit_rank_matrices.py --chunks 2` (whole corpus: without `--chunks`, after `fetch_data.py --what streams`), `python scripts/part07/check_transpose.py`, `python scripts/part07/rank_depth_quality.py` |
+| 8, Zipf weights | `python scripts/part08/zipf_ways.py` (full scale: `--train-chunks 10-19 --peak-s 3 --peak-window 5`, after `fetch_data.py --what streams --chunks 10-19`) |
 
 Where the data lives, what is downloaded from Hugging Face and which links are still placeholders: [docs/DATA_PATHS.md](docs/DATA_PATHS.md).
 
