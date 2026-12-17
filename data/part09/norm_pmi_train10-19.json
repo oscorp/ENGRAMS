@@ -1,0 +1,393 @@
+{
+ "meta": {
+  "script": "scripts/part09/norm_pmi.py",
+  "split": "train chunks 10-19, test chunk 2",
+  "R": 15,
+  "z": [
+   0.0,
+   2.0
+  ],
+  "rule": "sentence end (4 marks), hinge",
+  "weight": "(1/d)^z, d = 1 for the adjacent word",
+  "prod": "strict product: sum_d w_d * (log(v + 1e-100) - log 1e-100)",
+  "tasks": 2820,
+  "seconds": 156.6
+ },
+ "identities_chunk2": {},
+ "results": {
+  "raw sum z=0": {
+   "n": 2820,
+   "acc1": 12.34,
+   "acc10": 44.08,
+   "word_n": 1862,
+   "word_acc1": 1.88
+  },
+  "raw sum z=2": {
+   "n": 2820,
+   "acc1": 14.57,
+   "acc10": 48.87,
+   "word_n": 1862,
+   "word_acc1": 4.08
+  },
+  "raw prod z=0": {
+   "n": 2820,
+   "acc1": 12.98,
+   "acc10": 46.63,
+   "word_n": 1862,
+   "word_acc1": 3.17
+  },
+  "raw prod z=2": {
+   "n": 2820,
+   "acc1": 16.74,
+   "acc10": 51.28,
+   "word_n": 1862,
+   "word_acc1": 8.43
+  },
+  "l2r sum z=0": {
+   "n": 2820,
+   "acc1": 13.51,
+   "acc10": 50.35,
+   "word_n": 1862,
+   "word_acc1": 3.11
+  },
+  "l2r sum z=2": {
+   "n": 2820,
+   "acc1": 21.42,
+   "acc10": 57.87,
+   "word_n": 1862,
+   "word_acc1": 14.77
+  },
+  "l2r prod z=0": {
+   "n": 2820,
+   "acc1": 12.98,
+   "acc10": 46.6,
+   "word_n": 1862,
+   "word_acc1": 3.17
+  },
+  "l2r prod z=2": {
+   "n": 2820,
+   "acc1": 16.74,
+   "acc10": 51.28,
+   "word_n": 1862,
+   "word_acc1": 8.43
+  },
+  "l1r sum z=0": {
+   "n": 2820,
+   "acc1": 16.45,
+   "acc10": 51.95,
+   "word_n": 1862,
+   "word_acc1": 6.34
+  },
+  "l1r sum z=2": {
+   "n": 2820,
+   "acc1": 22.27,
+   "acc10": 57.98,
+   "word_n": 1862,
+   "word_acc1": 15.74
+  },
+  "l1r prod z=0": {
+   "n": 2820,
+   "acc1": 12.98,
+   "acc10": 46.74,
+   "word_n": 1862,
+   "word_acc1": 3.17
+  },
+  "l1r prod z=2": {
+   "n": 2820,
+   "acc1": 16.74,
+   "acc10": 51.28,
+   "word_n": 1862,
+   "word_acc1": 8.43
+  },
+  "l2c sum z=0": {
+   "n": 2820,
+   "acc1": 0.53,
+   "acc10": 2.38,
+   "word_n": 1862,
+   "word_acc1": 0.75
+  },
+  "l2c sum z=2": {
+   "n": 2820,
+   "acc1": 1.13,
+   "acc10": 3.65,
+   "word_n": 1862,
+   "word_acc1": 1.5
+  },
+  "l2c prod z=0": {
+   "n": 2820,
+   "acc1": 8.62,
+   "acc10": 36.35,
+   "word_n": 1862,
+   "word_acc1": 5.69
+  },
+  "l2c prod z=2": {
+   "n": 2820,
+   "acc1": 12.52,
+   "acc10": 41.28,
+   "word_n": 1862,
+   "word_acc1": 9.13
+  },
+  "l1c sum z=0": {
+   "n": 2820,
+   "acc1": 0.0,
+   "acc10": 0.0,
+   "word_n": 1862,
+   "word_acc1": 0.0
+  },
+  "l1c sum z=2": {
+   "n": 2820,
+   "acc1": 0.07,
+   "acc10": 0.71,
+   "word_n": 1862,
+   "word_acc1": 0.11
+  },
+  "l1c prod z=0": {
+   "n": 2820,
+   "acc1": 8.19,
+   "acc10": 35.67,
+   "word_n": 1862,
+   "word_acc1": 5.48
+  },
+  "l1c prod z=2": {
+   "n": 2820,
+   "acc1": 12.09,
+   "acc10": 41.31,
+   "word_n": 1862,
+   "word_acc1": 8.7
+  },
+  "l1c_l2r sum z=0": {
+   "n": 2820,
+   "acc1": 0.6,
+   "acc10": 1.88,
+   "word_n": 1862,
+   "word_acc1": 0.43
+  },
+  "l1c_l2r sum z=2": {
+   "n": 2820,
+   "acc1": 0.78,
+   "acc10": 3.51,
+   "word_n": 1862,
+   "word_acc1": 0.59
+  },
+  "l1c_l2r prod z=0": {
+   "n": 2820,
+   "acc1": 8.16,
+   "acc10": 35.5,
+   "word_n": 1862,
+   "word_acc1": 5.48
+  },
+  "l1c_l2r prod z=2": {
+   "n": 2820,
+   "acc1": 12.09,
+   "acc10": 41.21,
+   "word_n": 1862,
+   "word_acc1": 8.7
+  },
+  "l2c_l2r sum z=0": {
+   "n": 2820,
+   "acc1": 1.06,
+   "acc10": 3.26,
+   "word_n": 1862,
+   "word_acc1": 0.86
+  },
+  "l2c_l2r sum z=2": {
+   "n": 2820,
+   "acc1": 1.45,
+   "acc10": 5.43,
+   "word_n": 1862,
+   "word_acc1": 1.5
+  },
+  "l2c_l2r prod z=0": {
+   "n": 2820,
+   "acc1": 8.58,
+   "acc10": 36.35,
+   "word_n": 1862,
+   "word_acc1": 5.69
+  },
+  "l2c_l2r prod z=2": {
+   "n": 2820,
+   "acc1": 12.52,
+   "acc10": 41.28,
+   "word_n": 1862,
+   "word_acc1": 9.13
+  },
+  "l1r_l1c sum z=0": {
+   "n": 2820,
+   "acc1": 0.0,
+   "acc10": 0.0,
+   "word_n": 1862,
+   "word_acc1": 0.0
+  },
+  "l1r_l1c sum z=2": {
+   "n": 2820,
+   "acc1": 0.0,
+   "acc10": 0.0,
+   "word_n": 1862,
+   "word_acc1": 0.0
+  },
+  "l1r_l1c prod z=0": {
+   "n": 2820,
+   "acc1": 6.84,
+   "acc10": 32.55,
+   "word_n": 1862,
+   "word_acc1": 5.75
+  },
+  "l1r_l1c prod z=2": {
+   "n": 2820,
+   "acc1": 10.25,
+   "acc10": 38.3,
+   "word_n": 1862,
+   "word_acc1": 8.7
+  },
+  "pmi sum z=0": {
+   "n": 2820,
+   "acc1": 0.0,
+   "acc10": 0.78,
+   "word_n": 1862,
+   "word_acc1": 0.0
+  },
+  "pmi sum z=2": {
+   "n": 2820,
+   "acc1": 0.21,
+   "acc10": 2.09,
+   "word_n": 1862,
+   "word_acc1": 0.27
+  },
+  "pmi prod z=0": {
+   "n": 2820,
+   "acc1": 8.09,
+   "acc10": 35.43,
+   "word_n": 1862,
+   "word_acc1": 5.48
+  },
+  "pmi prod z=2": {
+   "n": 2820,
+   "acc1": 11.88,
+   "acc10": 41.1,
+   "word_n": 1862,
+   "word_acc1": 8.38
+  },
+  "ppmi sum z=0": {
+   "n": 2820,
+   "acc1": 1.31,
+   "acc10": 4.29,
+   "word_n": 1862,
+   "word_acc1": 1.88
+  },
+  "ppmi sum z=2": {
+   "n": 2820,
+   "acc1": 1.67,
+   "acc10": 6.38,
+   "word_n": 1862,
+   "word_acc1": 1.88
+  },
+  "ppmi prod z=0": {
+   "n": 2820,
+   "acc1": 5.64,
+   "acc10": 17.98,
+   "word_n": 1862,
+   "word_acc1": 5.69
+  },
+  "ppmi prod z=2": {
+   "n": 2820,
+   "acc1": 8.05,
+   "acc10": 26.17,
+   "word_n": 1862,
+   "word_acc1": 6.66
+  },
+  "a0.25_l2r sum z=0": {
+   "n": 2820,
+   "acc1": 14.54,
+   "acc10": 51.52,
+   "word_n": 1862,
+   "word_acc1": 4.4
+  },
+  "a0.25_l2r sum z=2": {
+   "n": 2820,
+   "acc1": 21.28,
+   "acc10": 56.91,
+   "word_n": 1862,
+   "word_acc1": 17.08
+  },
+  "a0.25_l2r prod z=0": {
+   "n": 2820,
+   "acc1": 13.79,
+   "acc10": 47.55,
+   "word_n": 1862,
+   "word_acc1": 4.24
+  },
+  "a0.25_l2r prod z=2": {
+   "n": 2820,
+   "acc1": 18.4,
+   "acc10": 51.84,
+   "word_n": 1862,
+   "word_acc1": 10.42
+  },
+  "a0.5_l2r sum z=0": {
+   "n": 2820,
+   "acc1": 16.31,
+   "acc10": 50.96,
+   "word_n": 1862,
+   "word_acc1": 7.68
+  },
+  "a0.5_l2r sum z=2": {
+   "n": 2820,
+   "acc1": 14.26,
+   "acc10": 40.5,
+   "word_n": 1862,
+   "word_acc1": 13.91
+  },
+  "a0.5_l2r prod z=0": {
+   "n": 2820,
+   "acc1": 15.64,
+   "acc10": 48.79,
+   "word_n": 1862,
+   "word_acc1": 6.5
+  },
+  "a0.5_l2r prod z=2": {
+   "n": 2820,
+   "acc1": 18.72,
+   "acc10": 51.31,
+   "word_n": 1862,
+   "word_acc1": 12.14
+  },
+  "a0.75_l2r sum z=0": {
+   "n": 2820,
+   "acc1": 2.8,
+   "acc10": 10.85,
+   "word_n": 1862,
+   "word_acc1": 2.85
+  },
+  "a0.75_l2r sum z=2": {
+   "n": 2820,
+   "acc1": 5.11,
+   "acc10": 18.72,
+   "word_n": 1862,
+   "word_acc1": 5.64
+  },
+  "a0.75_l2r prod z=0": {
+   "n": 2820,
+   "acc1": 15.57,
+   "acc10": 48.23,
+   "word_n": 1862,
+   "word_acc1": 8.11
+  },
+  "a0.75_l2r prod z=2": {
+   "n": 2820,
+   "acc1": 15.99,
+   "acc10": 47.45,
+   "word_n": 1862,
+   "word_acc1": 10.9
+  }
+ },
+ "intersection": {
+  "raw": {
+   "tasks": 2820,
+   "nonempty_intersection_pct": 92.7
+  },
+  "ppmi": {
+   "tasks": 2820,
+   "nonempty_intersection_pct": 30.25
+  }
+ }
+}

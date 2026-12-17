@@ -37,7 +37,7 @@ In the champion the rows of the context words are multiplied: a candidate must s
 
 ### P5. The price
 
-Dividing at the candidate lifts rare words sharply. If the answer was already in memory, this helps to recognise it: a rare word that already stood here stands out. If the answer was not in memory, a rare word often turns out to be random noise. The new measurement shows exactly this: recognition grows by 17 points, guessing on new text falls by 3.
+Dividing at the candidate lifts rare words sharply. If the answer was already in memory, this helps to recognise it: a rare word that already stood here stands out. If the answer was not in memory, a rare word often turns out to be random noise. The new measurement shows exactly this: recognition grows by 17 points, guessing on new text falls by 3. But if you divide at the candidate not fully but halfway, on a large text both recognition and guessing gain (section 6).
 
 ### P6. Why I do not cut "rarer than chance"
 
@@ -154,7 +154,7 @@ The standard error of a proportion around 15% on 2,820 tasks is 0.7 points.
 
 ![Dividing at the candidate: recall rises, generalisation falls](../../figures/en/p9_fig02_gen_leak.png)
 
-*Figure 2. Real data: chunk 2, 2,820 tasks.*
+*Figure 2. Real data: bars — chunk 2, black diamonds — training on chunks 10–19; 2,820 tasks.*
 
 What we see:
 
@@ -164,9 +164,23 @@ What we see:
 - **The sum of votes collapses without a row step.** Columns without rows give 0.1–1.4%: a sum has no intersection, and any rare candidate of one context word wins. The row step partly rescues it (2–6.5%), but it stays far below rows L2 (19.57%). In a sum, normalisation at the candidate does not work.
 - **Order matters in numbers too.** The reverse order "rows L1 → columns L1" in the product is worse than the direct one: 11.95 against 12.16% on gen and 65.96 against 67.38% on leak. Its residual is constant down a column, not across a row, and it does not cancel in the product.
 
+**Full scale.** The same script trained on chunks 10–19 (about 18 million words, 20 times more than half a chunk) and tested on the same 2,820 tasks of chunk 2. For leak, chunk 2 is added to training: it is one chunk out of eleven, so the task window is diluted by other counts more than on a single chunk.
+
+| normalisation | product, gen | product, leak | sum, gen | sum, leak |
+|---|---:|---:|---:|---:|
+| raw counts | 16.74 (8.43) | 27.70 (17.94) | 14.57 | 14.72 |
+| rows L2 | 16.74 (8.43) | 27.70 (17.94) | 21.42 | 22.94 |
+| rows L1 | 16.74 (8.43) | 27.70 (17.94) | **22.27** | **24.22** |
+| columns L1 | 12.09 (8.70) | 42.77 (47.64) | 0.07 | 0.14 |
+| columns L1 → rows L2 | 12.09 (8.70) | 42.84 (47.69) | 0.78 | 1.13 |
+| e^PMI | 11.88 (8.38) | **42.98** (47.85) | 0.21 | 0.25 |
+| PPMI | 8.05 (6.66) | 22.45 (25.13) | 1.67 | 2.66 |
+
+The picture is the same. Recognition: 27.70 → 42.98% (content 17.94 → 47.85%). Generalisation: 16.74 → 11.88%, an even larger loss than on chunk 2. An interesting detail: on gen, content words are guessed under PMI as well as on raw counts (8.38 against 8.43%). The whole loss falls on frequent targets — punctuation and function words, which dividing at the candidate damps. The best gen result in the whole measurement is the sum of votes with rows L1: 22.27%.
+
 This is the same picture as in the archive on window memory (parts 11–13). Column L2 normalisation in the G vector: leak on content targets 73.40 → 86.17% (context length 15) and 70.21 → 80.85% (length 30); on gen with a memory of 100 thousand windows the changes were within noise. Double normalisation on the rank matrices of the memory: with full memory G 62.50 → 85.42%, the pairing with clouds 89.58 → 99.31%; on honest gen G 10.42 → 7.64%. The conclusion of that report, word for word: "column division sharpens the distinction between specific contexts: it helps to recognise and hinders averaging".
 
-Why, then, does the champion use double normalisation? The champion works in two modes: recall (find where such a context already occurred) and composition (build the answer from statistics when it did not). Switching between them is part 16. In recall mode recognition decides, and there dividing at the candidate gives tens of points. For composition on new text it gives nothing or hurts, in every measurement I have.
+Why, then, does the champion use double normalisation? The champion works in two modes: recall (find where such a context already occurred) and composition (build the answer from statistics when it did not). Switching between them is part 16. In recall mode recognition decides, and there dividing at the candidate gives tens of points. For composition on new text full division gives nothing or hurts, in every measurement I have; partial division helps on a large text (section 6).
 
 ## 6. Between rows and PMI: the power α
 
@@ -179,12 +193,19 @@ acc@1, %, z = 2:
 | product, leak | 50.04 | 57.38 | 63.58 | 65.78 | 67.38 |
 | product, gen | 15.28 | **15.53** | 14.79 | 13.44 | 12.16 |
 | sum, gen | **19.57** | 17.66 | 10.78 | 4.26 | 2.02 |
+| product, leak, training 10–19 | 27.70 | 33.62 | 39.61 | **43.33** | 42.84 |
+| product, gen, training 10–19 | 16.74 | 18.40 | **18.72** | 15.99 | 12.09 |
+| sum, gen, training 10–19 | **21.42** | 21.28 | 14.26 | 5.11 | 0.78 |
 
 ![Between rows and PMI](../../figures/en/p9_fig03_alpha.png)
 
-*Figure 3. Real data: chunk 2, 2,820 tasks.*
+*Figure 3. Real data: solid lines — chunk 2, dotted — training on chunks 10–19; 2,820 tasks.*
 
-Recognition grows smoothly with α, generalisation falls smoothly. On gen no α wins: 15.53% at α = 0.25 against 15.28% without division is 7 tasks out of 2,820, within noise. In the sum of votes any division at the candidate only hurts. Whether the loss on gen persists when training on more text, with fewer random rare pairs, will be shown by the full-scale measurement (section 10).
+On chunk 2, recognition grows smoothly with α and generalisation falls smoothly. On gen no α wins: 15.53% at α = 0.25 against 15.28% without division is 7 tasks out of 2,820, within noise.
+
+**At full scale the picture is different.** Partial division at the candidate wins in the product on gen too: α = 0.5 gives 18.72% against 16.74% without division. That is +1.98 points, about three standard errors. On content words the gain is larger: 8.43 → 12.14%. Recognition grows as well: 27.70 → 39.61%. Full division (α = 1, PMI) again loses on gen: 12.09%. My explanation is this. On a small text the inflated PMI of rare pairs outweighs the benefit of damping frequent candidates for any α. On a text 20 times larger there are fewer random rare pairs, and moderate division starts to work. Full division still overshoots.
+
+In the sum of votes, division at the candidate gives no gain in the total at full scale either: 21.28% at α = 0.25 against 21.42% without division. But content words gain there too: 14.77 → 17.08%. The best gen result in the whole measurement is still the sum with rows L1 (22.27%). Checking partial division in the product on a finer α grid and in the champion is the next step.
 
 ## 7. Why not PPMI
 
@@ -229,7 +250,8 @@ The product's accuracy follows: 12.13 → 10.25% on gen and 67.38 → 41.88% on 
 |---|---|---|
 | e^PMI = "rows L1 → columns L1 × N" (new measurement) | agreement to 1.8·10⁻¹⁵ | all 15 rank matrices of chunk 2 |
 | The residual of double normalisation is constant across a row, of the reverse order — down a column (new measurement) | spread ≤ 3.6·10⁻¹⁵ | same |
-| Dividing at the candidate in a product of rows, leak (new measurement) | 50.04% → 67.38% @1; content 39.21 → 68.10% | chunk 2, 2,820 tasks, ranks 1–15, z = 2 |
+| Dividing at the candidate in a product of rows, leak (new measurement) | 50.04% → 67.38% @1; content 39.21 → 68.10%. Full scale: 27.70 → 42.98%; content 17.94 → 47.85% | chunk 2 and training 10–19, 2,820 tasks, ranks 1–15, z = 2 |
+| Partial division at the candidate C^0.5 in a product, gen, full scale (new measurement) | 16.74% → 18.72% @1; content 8.43 → 12.14% | training on chunks 10–19, test 2,820 tasks of chunk 2 |
 | Column L2 normalisation in the G vector of window memory, leak | 73.40 → 86.17% (context 15), 70.21 → 80.85% (context 30) | content targets; memory of 100 thousand windows of chunk 1 |
 | Double normalisation of rank matrices, full memory (recognition) | G 62.50 → 85.42%; pairing with clouds 89.58 → 99.31% | 144 tasks on content words |
 | Double normalisation of the past cloud (cosine) | 4.59% against 3.21% (rows), 2.52% (columns L1), 1.83% (columns L2) | honest gen, 1000 tasks |
@@ -239,10 +261,10 @@ The product's accuracy follows: 12.13 → 10.25% on gen and 67.38 → 41.88% on 
 
 | what | result | conditions |
 |---|---|---|
-| Dividing at the candidate in a product, gen (new measurement) | 15.28% → 12.13% @1 | chunk 2, halves, 2,820 tasks |
+| Full division at the candidate (PMI) in a product, gen (new measurement) | 15.28% → 12.13% @1; full scale 16.74 → 11.88% | chunk 2 and training 10–19, 2,820 tasks |
 | The same in the G vector of window memory, honest gen | 10.42 → 7.64% (G), 8.33% (pairing) | chunk-2 memory with the own window excluded |
 | Column division in the sum of votes (new measurement) | 0.1–2.5% @1 against 19.57% for rows L2 | chunk 2, gen |
-| Partial division C^α on gen (new measurement) | best 15.53% (α = 0.25) against 15.28% without division — noise | chunk 2, 2,820 tasks |
+| Partial division C^α on gen on a small text (new measurement) | best 15.53% (α = 0.25) against 15.28% without division — noise; at full scale — a gain (see above) | chunk 2, 2,820 tasks |
 | PPMI cut in a product (new measurement) | a shared candidate in 22% of tasks instead of 57%; 12.13 → 10.25% (gen), 67.38 → 41.88% (leak) | chunk 2 |
 | Reverse order "rows → columns" in a product (new measurement) | 11.95% against 12.16% (gen), 65.96 against 67.38% (leak) | chunk 2 |
 | Column division in the cosine of window selection | parity or worse: pool @100 89.44 → 86.62%; on a chunk-2 memory 65.00 → 51.56%; double normalisation in the positional selection matrix 8.30 → 6.10% | window memory, leak and honest gen |
@@ -250,7 +272,7 @@ The product's accuracy follows: 12.13 → 10.25% on gen and 67.38 → 41.88% on 
 
 ### What has not been measured
 
-- The full scale of this measurement: training on chunks 10–19 (section 10).
+- Partial division C^α on a finer α grid and combined with a weight z > 2.
 - L1 against L2 at the column step for rank matrices in window memory.
 - IDF in logarithmic form, log(N/C_c), instead of linear — in the cosine of window selection.
 - Partial division C^α in window memory and in the champion.
@@ -271,10 +293,10 @@ Full scale:
 | command | what it does |
 |---|---|
 | `python scripts/fetch_data.py --what streams --chunks 10-19` | lemma streams of chunks 10–19 from Hugging Face |
-| `python scripts/part09/norm_pmi.py --train-chunks 10-19` | training on chunks 10–19, test — 2,820 tasks of chunk 2 (gen) |
-| `python scripts/part09/norm_pmi.py --train-chunks 10-19 --leak` | the same with chunk 2 added to training (leak) |
+| `python scripts/part09/norm_pmi.py --train-chunks 10-19` | training on chunks 10–19, test — 2,820 tasks of chunk 2 (gen); ~3 min on my Mac |
+| `python scripts/part09/norm_pmi.py --train-chunks 10-19 --leak` | the same with chunk 2 added to training (leak); ~3 min on my Mac |
 
-The results used for the figures are in `data/part09/` (`norm_pmi_chunk2.json`, `norm_pmi_chunk2_leak.json`); the script writes its results to `data/work/part09/`. If full-scale results are put into `data/part09/`, the figure script draws them as dots. The archive numbers of figure 4 (whole corpus) are written into the figure script with their source.
+The results used for the figures are in `data/part09/` (`norm_pmi_chunk2.json`, `norm_pmi_chunk2_leak.json`, full scale — `norm_pmi_train10-19.json`, `norm_pmi_train10-19_leak.json`); the script writes its results to `data/work/part09/`. The archive numbers of figure 4 (whole corpus) are written into the figure script with their source.
 
 ## 11. What comes next
 
@@ -282,4 +304,4 @@ Part 10 — PMI without counts. If the normalised forms of both orders are store
 
 ---
 
-*Numbers come from my working reports (July — August 2026) and from new runs of the published code on chunk 2. Figure 1 is computed on an example; figures 2, 3 and the right part of figure 4 are real chunk-2 data; the left part of figure 4 is chunk 2 plus numbers from my whole-corpus report. The figures are rebuilt by `docs/figures/make_part09_figures.py`. Code — PolyForm Noncommercial 1.0.0: free for research, education and non-commercial purposes; commercial use under the author's licence (see `COMMERCIAL.md`). Chunk-2 data are derived from Wikipedia — CC BY-SA 4.0. Publications: channel [t.me/E_N_G_R_A_M_S](https://t.me/E_N_G_R_A_M_S); discussion: group [t.me/sequence_memory](https://t.me/sequence_memory).*
+*Numbers come from my working reports (July — August 2026) and from new runs of the published code on chunk 2 and with training on chunks 10–19. Figure 1 is computed on an example; figures 2, 3 and the right part of figure 4 are real data (chunk 2, full scale as dots); the left part of figure 4 is chunk 2 plus numbers from my whole-corpus report. The figures are rebuilt by `docs/figures/make_part09_figures.py`. Code — PolyForm Noncommercial 1.0.0: free for research, education and non-commercial purposes; commercial use under the author's licence (see `COMMERCIAL.md`). Chunk-2 data are derived from Wikipedia — CC BY-SA 4.0. Publications: channel [t.me/E_N_G_R_A_M_S](https://t.me/E_N_G_R_A_M_S); discussion: group [t.me/sequence_memory](https://t.me/sequence_memory).*

@@ -45,15 +45,15 @@ T = {
   'f2_title': 'Деление у кандидата: узнавание растёт, обобщение падает',
   'f2_tl': 'Произведение строк', 'f2_tr': 'Сумма голосов',
   'f2_lab': {'raw': 'сырые', 'l2r': 'строки L2', 'l1c': 'столбцы L1', 'l1c_l2r': 'столбцы L1\n→ строки L2', 'pmi': 'e^PMI', 'ppmi': 'PPMI'},
-  'f2_leg': ['gen (половины фрагмента 2)', 'leak (окно задачи в обучении)', 'обучение 10–19'],
+  'f2_leg': ['gen (половины фрагмента 2)', 'leak (окно задачи в обучении)', 'обучение 10–19 (gen слева, leak справа)'],
   'f2_y': 'acc@1, %',
-  'f2_foot': 'Настоящие данные: фрагмент 2, {n} задач, ранги 1–15, вес (1/d)², правило нарезки части 6. Gen — задачи одной половины на матрицах другой;\n'
+  'f2_foot': 'Настоящие данные: столбцы — фрагмент 2, ромбы — обучение на фрагментах 10–19; {n} задач, ранги 1–15, вес (1/d)², правило нарезки части 6. Gen — задачи одной половины на матрицах другой;\n'
              'leak — матрицы по всему фрагменту. В произведении деление строк сокращается: «сырые» и «строки L2» совпадают, «столбцы» и «e^PMI» — тоже.',
   'f3_title': 'Между строками и PMI: делим столбец на C^α',
   'f3_x': 'α (0 — без деления у кандидата, 1 — PMI)', 'f3_y': 'acc@1, %',
-  'f3_leg': ['произведение, leak', 'произведение, gen', 'сумма, gen'],
-  'f3_foot': 'Настоящие данные: фрагмент 2, {n} задач, z = 2. Каждая ранговая матрица: столбцы делятся на C^α, потом строки — на длину (L2).\n'
-             'Чем сильнее деление у кандидата, тем лучше узнавание и тем хуже обобщение; на gen выигрыша нет ни при каком α.',
+  'f3_leg': ['произведение, leak', 'произведение, gen', 'сумма, gen', 'точки: обучение 10–19'],
+  'f3_foot': 'Настоящие данные: сплошные линии — фрагмент 2, точечные — обучение на фрагментах 10–19; {n} задач, z = 2.\nСтолбцы делятся на C^α, потом строки — на длину (L2).\n'
+             'На фрагменте 2 на gen выигрыша нет ни при каком α; на полном масштабе α = 0,5 в произведении даёт\n18,72 % против 16,74 %, а полное деление (PMI) проигрывает.',
   'f4_title': 'Почему не отрезаем пары «реже случайного»',
   'f4_tl': 'Доля пар с PMI > 0 по рангам', 'f4_tr': 'Задачи, где у всех строк контекста есть общий кандидат',
   'f4_x': 'ранг d', 'f4_y': '%', 'f4_leg': ['фрагмент 2', 'весь корпус, d = 1 (81,4 %) и d = 2–5 (88–91 %)'],
@@ -70,15 +70,15 @@ T = {
   'f2_title': 'Dividing at the candidate: recall rises, generalisation falls',
   'f2_tl': 'Product of rows', 'f2_tr': 'Sum of votes',
   'f2_lab': {'raw': 'raw', 'l2r': 'rows L2', 'l1c': 'columns L1', 'l1c_l2r': 'columns L1\n→ rows L2', 'pmi': 'e^PMI', 'ppmi': 'PPMI'},
-  'f2_leg': ['gen (halves of chunk 2)', 'leak (task window in training)', 'training 10–19'],
+  'f2_leg': ['gen (halves of chunk 2)', 'leak (task window in training)', 'training 10–19 (gen left, leak right)'],
   'f2_y': 'acc@1, %',
-  'f2_foot': 'Real data: chunk 2, {n} tasks, ranks 1–15, weight (1/d)², segmentation rule of part 6. Gen — tasks of one half on matrices of the other;\n'
+  'f2_foot': 'Real data: bars — chunk 2, diamonds — training on chunks 10–19; {n} tasks, ranks 1–15, weight (1/d)², segmentation rule of part 6. Gen — tasks of one half on matrices of the other;\n'
              'leak — matrices over the whole chunk. In the product, row division cancels: "raw" equals "rows L2", and "columns" equals "e^PMI".',
   'f3_title': 'Between rows and PMI: divide a column by C^α',
   'f3_x': 'α (0 — no division at the candidate, 1 — PMI)', 'f3_y': 'acc@1, %',
-  'f3_leg': ['product, leak', 'product, gen', 'sum, gen'],
-  'f3_foot': 'Real data: chunk 2, {n} tasks, z = 2. Each rank matrix: columns divided by C^α, then rows by their length (L2).\n'
-             'The stronger the division at the candidate, the better the recall and the worse the generalisation; on gen no α wins.',
+  'f3_leg': ['product, leak', 'product, gen', 'sum, gen', 'dotted: training 10–19'],
+  'f3_foot': 'Real data: solid lines — chunk 2, dotted — training on chunks 10–19; {n} tasks, z = 2.\nColumns divided by C^α, then rows by their length (L2).\n'
+             'On chunk 2 no α wins on gen; at full scale α = 0.5 in the product gives\n18.72% against 16.74%, while full division (PMI) loses.',
   'f4_title': 'Why we do not cut pairs "rarer than chance"',
   'f4_tl': 'Share of pairs with PMI > 0 by rank', 'f4_tr': 'Tasks where all context rows share a candidate',
   'f4_x': 'rank d', 'f4_y': '%', 'f4_leg': ['chunk 2', 'whole corpus, d = 1 (81.4%) and d = 2–5 (88–91%)'],
@@ -140,9 +140,15 @@ def fig2(lang, out, g, l, fg, fl):
         vl = [acc(l, f'{nm} {cons} z=2') for nm in NORMS_BAR]
         b1 = ax.bar(x - bw / 2, vg, bw, color=BLUE, label=t['f2_leg'][0])
         b2 = ax.bar(x + bw / 2, vl, bw, color=ORANGE, label=t['f2_leg'][1])
-        for bars in (b1, b2):
-            for b in bars:
-                ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.8, fmt(b.get_height(), lang, 1), ha='center', fontsize=8.5)
+        tops = {}
+        for js, dx in ((fg, -bw / 2), (fl, bw / 2)):
+            if js is not None:
+                for i, nm in enumerate(NORMS_BAR):
+                    tops[(i, dx)] = acc(js, f'{nm} {cons} z=2')
+        for bars, dx in ((b1, -bw / 2), (b2, bw / 2)):
+            for i, b in enumerate(bars):
+                y = max(b.get_height(), tops.get((i, dx), 0))
+                ax.text(b.get_x() + b.get_width() / 2, y + 1.2, fmt(b.get_height(), lang, 1), ha='center', fontsize=8.5)
         shown = False
         for js, dx in ((fg, -bw / 2), (fl, bw / 2)):
             if js is None:
@@ -163,7 +169,7 @@ def fig3(lang, out, g, l, fg, fl):
     al = [0, 0.25, 0.5, 0.75, 1]
     keys = ['raw', 'a0.25_l2r', 'a0.5_l2r', 'a0.75_l2r', 'l1c_l2r']
     keys_sum = ['l2r', 'a0.25_l2r', 'a0.5_l2r', 'a0.75_l2r', 'l1c_l2r']   # при α = 0 в сумме — строки L2
-    fig, ax = plt.subplots(figsize=(11, 6.2)); fig.subplots_adjust(bottom=0.24, top=0.88)
+    fig, ax = plt.subplots(figsize=(13, 6.6)); fig.subplots_adjust(bottom=0.26, top=0.88, right=0.74)
     vpg = [acc(g, f'{k} prod z=2') for k in keys]; vsg = [acc(g, f'{k} sum z=2') for k in keys_sum]
     for js, cons, ks, c, lab in ((l, 'prod', keys, ORANGE, t['f3_leg'][0]), (g, 'prod', keys, BLUE, t['f3_leg'][1]),
                                  (g, 'sum', keys_sum, AQUA, t['f3_leg'][2])):
@@ -173,12 +179,15 @@ def fig3(lang, out, g, l, fg, fl):
             other = vsg[i] if (js is g and cons == 'prod') else (vpg[i] if js is g else -1e9)
             dy = 1.2 if y >= other else -3.4
             ax.text(a_, y + dy, fmt(y, lang), ha='center', fontsize=9, color=c)
-    for js, c in ((fl, ORANGE), (fg, BLUE)):
+    first = True
+    for js, cons, ks, c in ((fl, 'prod', keys, ORANGE), (fg, 'prod', keys, BLUE), (fg, 'sum', keys_sum, AQUA)):
         if js is not None:
-            ax.plot(al, [acc(js, f'{k} prod z=2') for k in keys], 'D:', color=c, lw=1.4, ms=4)
+            ax.plot(al, [acc(js, f'{k} {cons} z=2') for k in ks], 'D:', color=c, lw=1.4, ms=4,
+                    label=t['f3_leg'][3] if first else None)
+            first = False
     ax.set_xticks(al); ax.set_xticklabels([fmt(a_, lang).rstrip('0').rstrip(',.') if a_ % 1 else str(a_) for a_ in al])
     ax.set_xlabel(t['f3_x']); ax.set_ylabel(t['f3_y']); ax.grid(True, color=GRID, lw=0.6)
-    ax.legend(frameon=False, loc='center right'); ax.set_ylim(0, 75)
+    ax.legend(frameon=False, loc='center left', bbox_to_anchor=(1.02, 0.5)); ax.set_ylim(0, 75)
     fig.suptitle(t['f3_title'], fontsize=15, fontweight='bold', x=0.03, ha='left')
     fig.text(0.03, 0.03, t['f3_foot'].format(n=n), fontsize=9, color=INK2)
     fig.savefig(out / 'p9_fig03_alpha.png', dpi=150); plt.close(fig)
