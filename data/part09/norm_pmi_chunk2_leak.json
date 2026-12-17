@@ -1,0 +1,514 @@
+{
+ "meta": {
+  "script": "scripts/part09/norm_pmi.py",
+  "split": "leak: matrices on the whole chunk 2, tasks inside",
+  "R": 15,
+  "z": [
+   0.0,
+   2.0
+  ],
+  "rule": "sentence end (4 marks), hinge",
+  "weight": "(1/d)^z, d = 1 for the adjacent word",
+  "prod": "strict product: sum_d w_d * (log(v + 1e-100) - log 1e-100)",
+  "tasks": 2820,
+  "seconds": 85.2
+ },
+ "identities_chunk2": {
+  "1": {
+   "nnz": 598626,
+   "pairs": 1815017,
+   "share_pmi_pos": 92.62,
+   "max_abs_err_expPMI_vs_l1r_l1c_N": 1.7763568394002505e-15,
+   "row_residual_spread_max_l1c_l2r": 3.552713678800501e-15,
+   "col_residual_spread_max_l1r_l1c": 3.552713678800501e-15
+  },
+  "2": {
+   "nnz": 721229,
+   "pairs": 1714826,
+   "share_pmi_pos": 92.35,
+   "max_abs_err_expPMI_vs_l1r_l1c_N": 1.7763568394002505e-15,
+   "row_residual_spread_max_l1c_l2r": 3.552713678800501e-15,
+   "col_residual_spread_max_l1r_l1c": 3.552713678800501e-15
+  },
+  "3": {
+   "nnz": 739946,
+   "pairs": 1615772,
+   "share_pmi_pos": 92.68,
+   "max_abs_err_expPMI_vs_l1r_l1c_N": 1.7763568394002505e-15,
+   "row_residual_spread_max_l1c_l2r": 3.552713678800501e-15,
+   "col_residual_spread_max_l1r_l1c": 3.552713678800501e-15
+  },
+  "4": {
+   "nnz": 721419,
+   "pairs": 1522105,
+   "share_pmi_pos": 92.81,
+   "max_abs_err_expPMI_vs_l1r_l1c_N": 1.7763568394002505e-15,
+   "row_residual_spread_max_l1c_l2r": 3.552713678800501e-15,
+   "col_residual_spread_max_l1r_l1c": 3.552713678800501e-15
+  },
+  "5": {
+   "nnz": 688221,
+   "pairs": 1432398,
+   "share_pmi_pos": 92.89,
+   "max_abs_err_expPMI_vs_l1r_l1c_N": 1.7763568394002505e-15,
+   "row_residual_spread_max_l1c_l2r": 3.552713678800501e-15,
+   "col_residual_spread_max_l1r_l1c": 3.552713678800501e-15
+  },
+  "6": {
+   "nnz": 656613,
+   "pairs": 1344945,
+   "share_pmi_pos": 92.9,
+   "max_abs_err_expPMI_vs_l1r_l1c_N": 1.7763568394002505e-15,
+   "row_residual_spread_max_l1c_l2r": 3.552713678800501e-15,
+   "col_residual_spread_max_l1r_l1c": 3.552713678800501e-15
+  },
+  "7": {
+   "nnz": 621996,
+   "pairs": 1259948,
+   "share_pmi_pos": 93.0,
+   "max_abs_err_expPMI_vs_l1r_l1c_N": 1.7763568394002505e-15,
+   "row_residual_spread_max_l1c_l2r": 3.552713678800501e-15,
+   "col_residual_spread_max_l1r_l1c": 3.552713678800501e-15
+  },
+  "8": {
+   "nnz": 589300,
+   "pairs": 1177970,
+   "share_pmi_pos": 92.99,
+   "max_abs_err_expPMI_vs_l1r_l1c_N": 1.7763568394002505e-15,
+   "row_residual_spread_max_l1c_l2r": 3.552713678800501e-15,
+   "col_residual_spread_max_l1r_l1c": 3.552713678800501e-15
+  },
+  "9": {
+   "nnz": 556284,
+   "pairs": 1099365,
+   "share_pmi_pos": 93.01,
+   "max_abs_err_expPMI_vs_l1r_l1c_N": 1.7763568394002505e-15,
+   "row_residual_spread_max_l1c_l2r": 3.552713678800501e-15,
+   "col_residual_spread_max_l1r_l1c": 3.552713678800501e-15
+  },
+  "10": {
+   "nnz": 524002,
+   "pairs": 1024805,
+   "share_pmi_pos": 93.07,
+   "max_abs_err_expPMI_vs_l1r_l1c_N": 1.7763568394002505e-15,
+   "row_residual_spread_max_l1c_l2r": 3.552713678800501e-15,
+   "col_residual_spread_max_l1r_l1c": 3.552713678800501e-15
+  },
+  "11": {
+   "nnz": 493645,
+   "pairs": 954041,
+   "share_pmi_pos": 93.13,
+   "max_abs_err_expPMI_vs_l1r_l1c_N": 1.7763568394002505e-15,
+   "row_residual_spread_max_l1c_l2r": 3.552713678800501e-15,
+   "col_residual_spread_max_l1r_l1c": 3.552713678800501e-15
+  },
+  "12": {
+   "nnz": 464137,
+   "pairs": 887477,
+   "share_pmi_pos": 93.22,
+   "max_abs_err_expPMI_vs_l1r_l1c_N": 1.7763568394002505e-15,
+   "row_residual_spread_max_l1c_l2r": 3.552713678800501e-15,
+   "col_residual_spread_max_l1r_l1c": 3.552713678800501e-15
+  },
+  "13": {
+   "nnz": 436293,
+   "pairs": 824898,
+   "share_pmi_pos": 93.22,
+   "max_abs_err_expPMI_vs_l1r_l1c_N": 1.7763568394002505e-15,
+   "row_residual_spread_max_l1c_l2r": 3.552713678800501e-15,
+   "col_residual_spread_max_l1r_l1c": 3.552713678800501e-15
+  },
+  "14": {
+   "nnz": 409084,
+   "pairs": 766289,
+   "share_pmi_pos": 93.26,
+   "max_abs_err_expPMI_vs_l1r_l1c_N": 1.7763568394002505e-15,
+   "row_residual_spread_max_l1c_l2r": 3.552713678800501e-15,
+   "col_residual_spread_max_l1r_l1c": 3.552713678800501e-15
+  },
+  "15": {
+   "nnz": 383851,
+   "pairs": 711574,
+   "share_pmi_pos": 93.35,
+   "max_abs_err_expPMI_vs_l1r_l1c_N": 1.7763568394002505e-15,
+   "row_residual_spread_max_l1c_l2r": 3.552713678800501e-15,
+   "col_residual_spread_max_l1r_l1c": 3.552713678800501e-15
+  }
+ },
+ "results": {
+  "raw sum z=0": {
+   "n": 2820,
+   "acc1": 13.12,
+   "acc10": 45.07,
+   "word_n": 1862,
+   "word_acc1": 1.83
+  },
+  "raw sum z=2": {
+   "n": 2820,
+   "acc1": 15.64,
+   "acc10": 52.09,
+   "word_n": 1862,
+   "word_acc1": 3.71
+  },
+  "raw prod z=0": {
+   "n": 2820,
+   "acc1": 47.45,
+   "acc10": 87.66,
+   "word_n": 1862,
+   "word_acc1": 35.12
+  },
+  "raw prod z=2": {
+   "n": 2820,
+   "acc1": 50.04,
+   "acc10": 89.01,
+   "word_n": 1862,
+   "word_acc1": 39.21
+  },
+  "l2r sum z=0": {
+   "n": 2820,
+   "acc1": 20.71,
+   "acc10": 73.12,
+   "word_n": 1862,
+   "word_acc1": 4.51
+  },
+  "l2r sum z=2": {
+   "n": 2820,
+   "acc1": 28.23,
+   "acc10": 70.11,
+   "word_n": 1862,
+   "word_acc1": 18.8
+  },
+  "l2r prod z=0": {
+   "n": 2820,
+   "acc1": 47.45,
+   "acc10": 87.66,
+   "word_n": 1862,
+   "word_acc1": 35.12
+  },
+  "l2r prod z=2": {
+   "n": 2820,
+   "acc1": 50.04,
+   "acc10": 88.97,
+   "word_n": 1862,
+   "word_acc1": 39.21
+  },
+  "l1r sum z=0": {
+   "n": 2820,
+   "acc1": 36.24,
+   "acc10": 78.44,
+   "word_n": 1862,
+   "word_acc1": 21.21
+  },
+  "l1r sum z=2": {
+   "n": 2820,
+   "acc1": 30.74,
+   "acc10": 74.65,
+   "word_n": 1862,
+   "word_acc1": 21.64
+  },
+  "l1r prod z=0": {
+   "n": 2820,
+   "acc1": 47.45,
+   "acc10": 87.66,
+   "word_n": 1862,
+   "word_acc1": 35.12
+  },
+  "l1r prod z=2": {
+   "n": 2820,
+   "acc1": 50.0,
+   "acc10": 88.97,
+   "word_n": 1862,
+   "word_acc1": 39.15
+  },
+  "l2c sum z=0": {
+   "n": 2820,
+   "acc1": 1.35,
+   "acc10": 5.21,
+   "word_n": 1862,
+   "word_acc1": 1.93
+  },
+  "l2c sum z=2": {
+   "n": 2820,
+   "acc1": 1.38,
+   "acc10": 5.32,
+   "word_n": 1862,
+   "word_acc1": 2.09
+  },
+  "l2c prod z=0": {
+   "n": 2820,
+   "acc1": 69.96,
+   "acc10": 84.01,
+   "word_n": 1862,
+   "word_acc1": 71.05
+  },
+  "l2c prod z=2": {
+   "n": 2820,
+   "acc1": 66.99,
+   "acc10": 83.9,
+   "word_n": 1862,
+   "word_acc1": 67.88
+  },
+  "l1c sum z=0": {
+   "n": 2820,
+   "acc1": 0.0,
+   "acc10": 0.0,
+   "word_n": 1862,
+   "word_acc1": 0.0
+  },
+  "l1c sum z=2": {
+   "n": 2820,
+   "acc1": 0.14,
+   "acc10": 0.85,
+   "word_n": 1862,
+   "word_acc1": 0.21
+  },
+  "l1c prod z=0": {
+   "n": 2820,
+   "acc1": 69.4,
+   "acc10": 83.23,
+   "word_n": 1862,
+   "word_acc1": 70.35
+  },
+  "l1c prod z=2": {
+   "n": 2820,
+   "acc1": 67.34,
+   "acc10": 83.12,
+   "word_n": 1862,
+   "word_acc1": 68.1
+  },
+  "l1c_l2r sum z=0": {
+   "n": 2820,
+   "acc1": 14.54,
+   "acc10": 21.42,
+   "word_n": 1862,
+   "word_acc1": 13.32
+  },
+  "l1c_l2r sum z=2": {
+   "n": 2820,
+   "acc1": 5.11,
+   "acc10": 14.08,
+   "word_n": 1862,
+   "word_acc1": 3.76
+  },
+  "l1c_l2r prod z=0": {
+   "n": 2820,
+   "acc1": 69.4,
+   "acc10": 83.23,
+   "word_n": 1862,
+   "word_acc1": 70.35
+  },
+  "l1c_l2r prod z=2": {
+   "n": 2820,
+   "acc1": 67.38,
+   "acc10": 83.12,
+   "word_n": 1862,
+   "word_acc1": 68.1
+  },
+  "l2c_l2r sum z=0": {
+   "n": 2820,
+   "acc1": 16.95,
+   "acc10": 26.31,
+   "word_n": 1862,
+   "word_acc1": 15.74
+  },
+  "l2c_l2r sum z=2": {
+   "n": 2820,
+   "acc1": 6.52,
+   "acc10": 19.33,
+   "word_n": 1862,
+   "word_acc1": 5.53
+  },
+  "l2c_l2r prod z=0": {
+   "n": 2820,
+   "acc1": 69.96,
+   "acc10": 84.01,
+   "word_n": 1862,
+   "word_acc1": 71.05
+  },
+  "l2c_l2r prod z=2": {
+   "n": 2820,
+   "acc1": 67.06,
+   "acc10": 83.9,
+   "word_n": 1862,
+   "word_acc1": 67.88
+  },
+  "l1r_l1c sum z=0": {
+   "n": 2820,
+   "acc1": 0.0,
+   "acc10": 0.0,
+   "word_n": 1862,
+   "word_acc1": 0.0
+  },
+  "l1r_l1c sum z=2": {
+   "n": 2820,
+   "acc1": 0.0,
+   "acc10": 0.32,
+   "word_n": 1862,
+   "word_acc1": 0.0
+  },
+  "l1r_l1c prod z=0": {
+   "n": 2820,
+   "acc1": 68.83,
+   "acc10": 83.01,
+   "word_n": 1862,
+   "word_acc1": 70.46
+  },
+  "l1r_l1c prod z=2": {
+   "n": 2820,
+   "acc1": 65.96,
+   "acc10": 82.77,
+   "word_n": 1862,
+   "word_acc1": 68.21
+  },
+  "pmi sum z=0": {
+   "n": 2820,
+   "acc1": 0.53,
+   "acc10": 5.04,
+   "word_n": 1862,
+   "word_acc1": 0.81
+  },
+  "pmi sum z=2": {
+   "n": 2820,
+   "acc1": 1.21,
+   "acc10": 7.62,
+   "word_n": 1862,
+   "word_acc1": 1.56
+  },
+  "pmi prod z=0": {
+   "n": 2820,
+   "acc1": 69.4,
+   "acc10": 83.23,
+   "word_n": 1862,
+   "word_acc1": 70.35
+  },
+  "pmi prod z=2": {
+   "n": 2820,
+   "acc1": 67.38,
+   "acc10": 83.12,
+   "word_n": 1862,
+   "word_acc1": 68.1
+  },
+  "ppmi sum z=0": {
+   "n": 2820,
+   "acc1": 26.1,
+   "acc10": 38.3,
+   "word_n": 1862,
+   "word_acc1": 37.11
+  },
+  "ppmi sum z=2": {
+   "n": 2820,
+   "acc1": 7.06,
+   "acc10": 20.85,
+   "word_n": 1862,
+   "word_acc1": 7.2
+  },
+  "ppmi prod z=0": {
+   "n": 2820,
+   "acc1": 50.39,
+   "acc10": 69.57,
+   "word_n": 1862,
+   "word_acc1": 58.27
+  },
+  "ppmi prod z=2": {
+   "n": 2820,
+   "acc1": 41.88,
+   "acc10": 62.2,
+   "word_n": 1862,
+   "word_acc1": 46.24
+  },
+  "a0.25_l2r sum z=0": {
+   "n": 2820,
+   "acc1": 23.87,
+   "acc10": 74.08,
+   "word_n": 1862,
+   "word_acc1": 8.81
+  },
+  "a0.25_l2r sum z=2": {
+   "n": 2820,
+   "acc1": 24.79,
+   "acc10": 65.92,
+   "word_n": 1862,
+   "word_acc1": 19.33
+  },
+  "a0.25_l2r prod z=0": {
+   "n": 2820,
+   "acc1": 49.33,
+   "acc10": 88.65,
+   "word_n": 1862,
+   "word_acc1": 37.11
+  },
+  "a0.25_l2r prod z=2": {
+   "n": 2820,
+   "acc1": 57.38,
+   "acc10": 89.75,
+   "word_n": 1862,
+   "word_acc1": 49.68
+  },
+  "a0.5_l2r sum z=0": {
+   "n": 2820,
+   "acc1": 33.26,
+   "acc10": 67.48,
+   "word_n": 1862,
+   "word_acc1": 24.97
+  },
+  "a0.5_l2r sum z=2": {
+   "n": 2820,
+   "acc1": 16.91,
+   "acc10": 47.34,
+   "word_n": 1862,
+   "word_acc1": 14.5
+  },
+  "a0.5_l2r prod z=0": {
+   "n": 2820,
+   "acc1": 55.0,
+   "acc10": 89.57,
+   "word_n": 1862,
+   "word_acc1": 45.27
+  },
+  "a0.5_l2r prod z=2": {
+   "n": 2820,
+   "acc1": 63.58,
+   "acc10": 90.07,
+   "word_n": 1862,
+   "word_acc1": 59.72
+  },
+  "a0.75_l2r sum z=0": {
+   "n": 2820,
+   "acc1": 18.48,
+   "acc10": 29.93,
+   "word_n": 1862,
+   "word_acc1": 17.13
+  },
+  "a0.75_l2r sum z=2": {
+   "n": 2820,
+   "acc1": 8.69,
+   "acc10": 25.32,
+   "word_n": 1862,
+   "word_acc1": 7.36
+  },
+  "a0.75_l2r prod z=0": {
+   "n": 2820,
+   "acc1": 69.68,
+   "acc10": 88.4,
+   "word_n": 1862,
+   "word_acc1": 67.83
+  },
+  "a0.75_l2r prod z=2": {
+   "n": 2820,
+   "acc1": 65.78,
+   "acc10": 86.7,
+   "word_n": 1862,
+   "word_acc1": 64.93
+  }
+ },
+ "intersection": {
+  "raw": {
+   "tasks": 2820,
+   "nonempty_intersection_pct": 100.0
+  },
+  "ppmi": {
+   "tasks": 2820,
+   "nonempty_intersection_pct": 32.3
+  }
+ }
+}
