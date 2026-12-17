@@ -1,0 +1,108 @@
+{
+ "meta": {
+  "script": "scripts/part10/pmi_restore.py --train-chunks 10-19 (run 17.12.2026 as one Jupyter cell with the same functions)",
+  "split": "train chunks 10-19, test chunk 2 (gen), 2 820 tasks",
+  "R": 15,
+  "note": "anchor_1V and share90 were not in this run"
+ },
+ "sum_pmi": {
+  "gen": {
+   "pmi z=0": {
+    "n": 2820,
+    "acc1": 1.06,
+    "acc10": 3.97,
+    "word_acc1": 1.5
+   },
+   "pmi z=2": {
+    "n": 2820,
+    "acc1": 1.6,
+    "acc10": 6.35,
+    "word_acc1": 1.77
+   },
+   "pmi+1 z=0": {
+    "n": 2820,
+    "acc1": 2.38,
+    "acc10": 9.33,
+    "word_acc1": 3.28
+   },
+   "pmi+1 z=2": {
+    "n": 2820,
+    "acc1": 2.16,
+    "acc10": 7.8,
+    "word_acc1": 2.52
+   },
+   "pmi+2 z=0": {
+    "n": 2820,
+    "acc1": 4.47,
+    "acc10": 19.86,
+    "word_acc1": 5.16
+   },
+   "pmi+2 z=2": {
+    "n": 2820,
+    "acc1": 2.48,
+    "acc10": 9.43,
+    "word_acc1": 3.01
+   },
+   "pmi+3 z=0": {
+    "n": 2820,
+    "acc1": 6.42,
+    "acc10": 28.16,
+    "word_acc1": 6.28
+   },
+   "pmi+3 z=2": {
+    "n": 2820,
+    "acc1": 3.01,
+    "acc10": 10.21,
+    "word_acc1": 3.65
+   },
+   "pmi+5 z=0": {
+    "n": 2820,
+    "acc1": 7.77,
+    "acc10": 34.93,
+    "word_acc1": 6.23
+   },
+   "pmi+5 z=2": {
+    "n": 2820,
+    "acc1": 3.83,
+    "acc10": 13.26,
+    "word_acc1": 4.4
+   },
+   "pmi+10 z=0": {
+    "n": 2820,
+    "acc1": 8.09,
+    "acc10": 36.52,
+    "word_acc1": 5.96
+   },
+   "pmi+10 z=2": {
+    "n": 2820,
+    "acc1": 6.06,
+    "acc10": 20.18,
+    "word_acc1": 7.25
+   },
+   "restored z=0": {
+    "n": 2820,
+    "acc1": 1.06,
+    "acc10": 3.97,
+    "word_acc1": 1.5
+   },
+   "restored z=2": {
+    "n": 2820,
+    "acc1": 1.6,
+    "acc10": 6.35,
+    "word_acc1": 1.77
+   },
+   "one_order z=0": {
+    "n": 2820,
+    "acc1": 0.0,
+    "acc10": 0.0,
+    "word_acc1": 0.0
+   },
+   "one_order z=2": {
+    "n": 2820,
+    "acc1": 0.0,
+    "acc10": 0.0,
+    "word_acc1": 0.0
+   }
+  }
+ }
+}

@@ -56,10 +56,10 @@ T = {
              'На фрагменте 2 на gen выигрыша нет ни при каком α; на полном масштабе α = 0,5 в произведении даёт\n18,72 % против 16,74 %, а полное деление (PMI) проигрывает.',
   'f4_title': 'Почему не отрезаем пары «реже случайного»',
   'f4_tl': 'Доля пар с PMI > 0 по рангам', 'f4_tr': 'Задачи, где у всех строк контекста есть общий кандидат',
-  'f4_x': 'ранг d', 'f4_y': '%', 'f4_leg': ['фрагмент 2', 'весь корпус, d = 1 (81,4 %) и d = 2–5 (88–91 %)'],
+  'f4_x': 'ранг d', 'f4_y': '%', 'f4_leg': ['фрагмент 2', 'весь корпус: R01, R02, R08, R15 (повтор в части 10)', 'прежние числа отчёта (ошибка, обнаружена в части 10)'],
   'f4_groups': ['gen', 'leak'], 'f4_bleg': ['все пары', 'только PMI > 0 (PPMI)'],
-  'f4_foot': 'Слева: фрагмент 2 (настоящие данные) и весь корпус, 1,09 млрд ненулевых (мой отчёт августа 2026). Справа: те же {n} задач, ранги 1–15.\n'
-             'Отсечка убирает из каждой строки 7–19 % связей, а произведению нужен кандидат, общий для всех строк.',
+  'f4_foot': 'Слева: фрагмент 2 и четыре матрицы всего корпуса (настоящие данные; серым — прежние числа моего отчёта августа 2026, ошибку я обнаружил позже, в части 10).\n'
+             'Справа: те же {n} задач, ранги 1–15. Отсечка убирает из каждой строки 7–23 % связей, а произведению нужен кандидат, общий для всех строк.',
  },
  'en': {
   'f1_title': 'Two divisions in a row give e^PMI',
@@ -81,10 +81,10 @@ T = {
              'On chunk 2 no α wins on gen; at full scale α = 0.5 in the product gives\n18.72% against 16.74%, while full division (PMI) loses.',
   'f4_title': 'Why we do not cut pairs "rarer than chance"',
   'f4_tl': 'Share of pairs with PMI > 0 by rank', 'f4_tr': 'Tasks where all context rows share a candidate',
-  'f4_x': 'rank d', 'f4_y': '%', 'f4_leg': ['chunk 2', 'whole corpus, d = 1 (81.4%) and d = 2–5 (88–91%)'],
+  'f4_x': 'rank d', 'f4_y': '%', 'f4_leg': ['chunk 2', 'whole corpus: R01, R02, R08, R15 (repeat in part 10)', 'earlier report numbers (error, found in part 10)'],
   'f4_groups': ['gen', 'leak'], 'f4_bleg': ['all pairs', 'only PMI > 0 (PPMI)'],
-  'f4_foot': 'Left: chunk 2 (real data) and the whole corpus, 1.09 bn non-zeros (my August 2026 report). Right: the same {n} tasks, ranks 1–15.\n'
-             'The cut removes 7–19% of links from every row, and the product needs a candidate shared by all rows.',
+  'f4_foot': 'Left: chunk 2 and four whole-corpus matrices (real data; grey — earlier numbers of my August 2026 report, I found the error later, in part 10).\n'
+             'Right: the same {n} tasks, ranks 1–15. The cut removes 7–23% of links from every row, and the product needs a candidate shared by all rows.',
  },
 }
 
@@ -198,9 +198,14 @@ def fig4(lang, out, g, l):
     idt = g['identities_chunk2']; ds = sorted(int(k) for k in idt)
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(14, 6.2)); fig.subplots_adjust(bottom=0.24, top=0.86, wspace=0.22)
     a1.plot(ds, [idt[str(d)]['share_pmi_pos'] for d in ds], 'o-', color=BLUE, lw=2, label=t['f4_leg'][0])
-    a1.scatter([1], [81.4], color=ORANGE, zorder=5, s=36, label=t['f4_leg'][1])
-    a1.fill_between([2, 5], 88, 91, color=ORANGE, alpha=0.35, lw=0)
-    a1.set_xlabel(t['f4_x']); a1.set_ylabel(t['f4_y']); a1.set_ylim(75, 100); a1.grid(True, color=GRID, lw=0.6)
+    a1.scatter([1], [81.4], color=MUTED, marker='x', zorder=4, s=36, label=t['f4_leg'][2])
+    a1.fill_between([2, 5], 88, 91, color=MUTED, alpha=0.2, lw=0)
+    full = ROOT / 'data/part10/restore_full_corpus.json'
+    if full.exists():
+        fr = json.load(open(full, encoding='utf-8'))['raw']
+        a1.plot([1, 2, 8, 15], [100 * fr[k]['share_pmi_pos'] for k in ('R01', 'R02', 'R08', 'R15')], 's--', color=ORANGE,
+                zorder=5, label=t['f4_leg'][1])
+    a1.set_xlabel(t['f4_x']); a1.set_ylabel(t['f4_y']); a1.set_ylim(70, 100); a1.grid(True, color=GRID, lw=0.6)
     a1.set_title(t['f4_tl'], fontsize=12, loc='left'); a1.legend(frameon=False, fontsize=9.5, loc='lower right')
     x = np.arange(2); bw = 0.36
     va = [g['intersection']['raw']['nonempty_intersection_pct'], l['intersection']['raw']['nonempty_intersection_pct']]

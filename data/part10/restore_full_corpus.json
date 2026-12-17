@@ -1,0 +1,65 @@
+{
+ "meta": {
+  "script": "scripts/part10/pmi_restore.py --raw <matrix>.npz (run 17.12.2026 as one Jupyter cell with the same functions)",
+  "matrices": "whole-corpus rank matrices delta_F_R01, R02, R08, R15 (tokenizer v3, 584 fragments, vocabulary 100 005); not in the repository",
+  "order_pairs": "2 000 000 random pairs inside the largest component"
+ },
+ "raw": {
+  "R01": {
+   "nnz": 44602286,
+   "components": 4,
+   "largest_share": 0.9999999327388736,
+   "iterations": 71,
+   "max_residual": 9.15045816896054e-13,
+   "max_dev_from_const": 1.3695711231775931e-12,
+   "order_violations": 0,
+   "order_pairs": 2000000,
+   "share_pmi_pos": 0.7729969042393926,
+   "file": "delta_F_R01.npz",
+   "seconds": 49.9,
+   "pairs_outside_largest": 3
+  },
+  "R02": {
+   "nnz": 71420699,
+   "components": 2,
+   "largest_share": 0.9999999859984569,
+   "iterations": 71,
+   "max_residual": 7.907285937136521e-13,
+   "max_dev_from_const": 1.184830011879967e-12,
+   "order_violations": 0,
+   "order_pairs": 2000000,
+   "share_pmi_pos": 0.7993165678762119,
+   "file": "delta_F_R02.npz",
+   "seconds": 77.0,
+   "pairs_outside_largest": 1
+  },
+  "R08": {
+   "nnz": 78555009,
+   "components": 1,
+   "largest_share": 1.0,
+   "iterations": 42,
+   "max_residual": 5.466738173254271e-13,
+   "max_dev_from_const": 5.488942633746774e-13,
+   "order_violations": 0,
+   "order_pairs": 2000000,
+   "share_pmi_pos": 0.8357041496870047,
+   "file": "delta_F_R08.npz",
+   "seconds": 51.7,
+   "pairs_outside_largest": 0
+  },
+  "R15": {
+   "nnz": 61464042,
+   "components": 1,
+   "largest_share": 1.0,
+   "iterations": 19,
+   "max_residual": 2.1582735598713043e-13,
+   "max_dev_from_const": 2.1316282072803006e-13,
+   "order_violations": 0,
+   "order_pairs": 2000000,
+   "share_pmi_pos": 0.8504718742708135,
+   "file": "delta_F_R15.npz",
+   "seconds": 20.8,
+   "pairs_outside_largest": 0
+  }
+ }
+}
