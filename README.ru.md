@@ -34,7 +34,8 @@ ENGRAMS — модель языка, построенная на статист�
 | 8 | [Веса Ципфа: насколько тише дальние слова](docs/articles/ru/08_zipf.md) | опубликована |
 | 9 | [Нормировка и PMI: делить у кандидата](docs/articles/ru/09_pmi.md) | опубликована |
 | 10 | [PMI без счётчиков: одна постоянная на всю матрицу](docs/articles/ru/10_pmi_restore.md) | опубликована |
-| 11–17 | Геометрическое среднее, облака, память окон, воспоминание, n-граммы, переключение, чемпион целиком | впереди |
+| 11 | [Вектор G: геометрическое среднее — это «И»: вектор совместных активаций по контексту](docs/articles/ru/11_g_vector.md) | опубликована |
+| 12–17 | Облака, память окон, воспоминание, n-граммы, переключение, чемпион целиком | впереди |
 | 18–19 | Словарь: общая лексика и имена; итоги и открытые направления | впереди |
 
 ## Как запустить
@@ -52,7 +53,7 @@ python scripts/smoke_test.py                 # проверка конвейер
 
 | часть | команда |
 |---|---|
-| 1–10, рисунки | `python docs/figures/make_part01_figures.py` … `make_part10_figures.py` |
+| 1–11, рисунки | `python docs/figures/make_part01_figures.py` … `make_part11_figures.py` |
 | 2, рабочие 300 задач | `python scripts/part02/select_tasks.py` |
 | 3, корпус | `python scripts/fetch_data.py --what corpus`, проверка `python scripts/part03/check_manifest.py` |
 | 3, подготовка строки | `python scripts/part03/preprocess_v3.py --demo` |
@@ -63,6 +64,7 @@ python scripts/smoke_test.py                 # проверка конвейер
 | 8, веса Ципфа | `python scripts/part08/zipf_ways.py` (полный масштаб — `--train-chunks 10-19 --peak-s 3 --peak-window 5`, после `fetch_data.py --what streams --chunks 10-19`) |
 | 9, нормировка и PMI | `python scripts/part09/norm_pmi.py` и `--leak` (полный масштаб — `--train-chunks 10-19` с `--leak` и без, после `fetch_data.py --what streams --chunks 10-19`) |
 | 10, PMI без счётчиков | `python scripts/part10/pmi_restore.py --selftest`, потом `python scripts/part10/pmi_restore.py` (полный масштаб — `--train-chunks 10-19`; любая матрица счётчиков — `--raw <матрица>.npz`) |
+| 11, вектор G | `python scripts/part11/g_vector.py` и `--leak` (полный масштаб — `--train-chunks 10-19` с `--leak` и без, после `fetch_data.py --what streams --chunks 10-19`) |
 
 Где лежат данные, что скачивается с Hugging Face и какие ссылки пока заглушки: [docs/DATA_PATHS.md](docs/DATA_PATHS.md).
 

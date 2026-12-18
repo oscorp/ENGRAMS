@@ -34,7 +34,8 @@ The project is published in 19 parts. Each part adds working code to this reposi
 | 8 | [Zipf weights: how much quieter far words should be](docs/articles/en/08_zipf.md) | published |
 | 9 | [Normalisation and PMI: dividing at the candidate](docs/articles/en/09_pmi.md) | published |
 | 10 | [PMI without counts: one constant for the whole matrix](docs/articles/en/10_pmi_restore.md) | published |
-| 11–17 | Geometric mean, clouds, window memory, recall, n-grams, switching, the champion end to end | planned |
+| 11 | [The G vector: the geometric mean is an «AND», a vector of co-activations over the context](docs/articles/en/11_g_vector.md) | published |
+| 12–17 | Clouds, window memory, recall, n-grams, switching, the champion end to end | planned |
 | 18–19 | Vocabulary: general words vs names; results and open directions | planned |
 
 ## How to run
@@ -52,7 +53,7 @@ In Jupyter: `%pip install -r requirements.txt`, then `!python …` for each comm
 
 | part | command |
 |---|---|
-| 1–10, figures | `python docs/figures/make_part01_figures.py` … `make_part10_figures.py` |
+| 1–11, figures | `python docs/figures/make_part01_figures.py` … `make_part11_figures.py` |
 | 2, the working 300 tasks | `python scripts/part02/select_tasks.py` |
 | 3, corpus | `python scripts/fetch_data.py --what corpus`, check `python scripts/part03/check_manifest.py` |
 | 3, line preparation | `python scripts/part03/preprocess_v3.py --demo` |
@@ -63,6 +64,7 @@ In Jupyter: `%pip install -r requirements.txt`, then `!python …` for each comm
 | 8, Zipf weights | `python scripts/part08/zipf_ways.py` (full scale: `--train-chunks 10-19 --peak-s 3 --peak-window 5`, after `fetch_data.py --what streams --chunks 10-19`) |
 | 9, normalisation and PMI | `python scripts/part09/norm_pmi.py` and `--leak` (full scale: `--train-chunks 10-19` with and without `--leak`, after `fetch_data.py --what streams --chunks 10-19`) |
 | 10, PMI without counts | `python scripts/part10/pmi_restore.py --selftest`, then `python scripts/part10/pmi_restore.py` (full scale: `--train-chunks 10-19`; any count matrix: `--raw <matrix>.npz`) |
+| 11, the G vector | `python scripts/part11/g_vector.py` and `--leak` (full scale: `--train-chunks 10-19` with and without `--leak`, after `fetch_data.py --what streams --chunks 10-19`) |
 
 Where the data lives, what is downloaded from Hugging Face and which links are still placeholders: [docs/DATA_PATHS.md](docs/DATA_PATHS.md).
 
