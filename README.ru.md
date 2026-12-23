@@ -16,7 +16,7 @@ ENGRAMS — модель языка, построенная на статист�
 | композиция по памяти окон, β = 32 | 92,00 | 26,00 |
 | переключение по глубине совпадения | 98,67* | — |
 
-\* замер на 150 отчётных задачах дампа нестрогого режима: +10/−0 против лучшего постоянного слияния (92,00), p = 0,002. *leak* — окно задачи есть в памяти; *gen* — окрестность задачи ±30 исключена. Память покрывает около 0,7 % корпуса, поэтому gen низкий; см. часть 19.
+\* замер на 150 отчётных задачах дампа нестрогого режима: +10/−0 против лучшего постоянного слияния (92,00), p = 0,002. *leak* — окно задачи есть в памяти; *gen* — окрестность задачи ±30 исключена. Память покрывает ~~около 0,7 %~~ около 0,34 % корпуса, поэтому gen низкий; см. часть 19.
 
 ## Серия
 
@@ -36,7 +36,8 @@ ENGRAMS — модель языка, построенная на статист�
 | 10 | [PMI без счётчиков: одна постоянная на всю матрицу](docs/articles/ru/10_pmi_restore.md) | опубликована |
 | 11 | [Вектор G: геометрическое среднее — это «И»: вектор совместных активаций по контексту](docs/articles/ru/11_g_vector.md) | опубликована |
 | 12 | [Облака: смысл продолжения и смысл прошлого](docs/articles/ru/12_clouds.md) | опубликована |
-| 13–17 | Память окон, воспоминание, n-граммы, переключение, чемпион целиком | впереди |
+| 13 | [Память окон: что помнит каждое место корпуса и как найти нужное](docs/articles/ru/13_window_memory.md) | опубликована |
+| 14–17 | Воспоминание, n-граммы, переключение, чемпион целиком | впереди |
 | 18–19 | Словарь: общая лексика и имена; итоги и открытые направления | впереди |
 
 ## Как запустить
@@ -54,7 +55,7 @@ python scripts/smoke_test.py                 # проверка конвейер
 
 | часть | команда |
 |---|---|
-| 1–12, рисунки | `python docs/figures/make_part01_figures.py` … `make_part12_figures.py` |
+| 1–13, рисунки | `python docs/figures/make_part01_figures.py` … `make_part13_figures.py` |
 | 2, рабочие 300 задач | `python scripts/part02/select_tasks.py` |
 | 3, корпус | `python scripts/fetch_data.py --what corpus`, проверка `python scripts/part03/check_manifest.py` |
 | 3, подготовка строки | `python scripts/part03/preprocess_v3.py --demo` |
@@ -67,6 +68,7 @@ python scripts/smoke_test.py                 # проверка конвейер
 | 10, PMI без счётчиков | `python scripts/part10/pmi_restore.py --selftest`, потом `python scripts/part10/pmi_restore.py` (полный масштаб — `--train-chunks 10-19`; любая матрица счётчиков — `--raw <матрица>.npz`) |
 | 11, вектор G | `python scripts/part11/g_vector.py` и `--leak` (полный масштаб — `--train-chunks 10-19` с `--leak` и без, после `fetch_data.py --what streams --chunks 10-19`) |
 | 12, облака | `python scripts/part12/clouds.py`, `--leak` и `--grid` (полный масштаб — `--train-chunks 10-19` с `--leak` и без, после `fetch_data.py --what streams --chunks 10-19`) |
+| 13, память окон | `python scripts/part13/build_memory.py`, `python scripts/part13/window_memory.py` и `--leak`, `python scripts/part13/word_order.py` (полный масштаб — `--train-chunks 10-19` с `--leak` и без, после `fetch_data.py --what streams --chunks 10-19`) |
 
 Где лежат данные, что скачивается с Hugging Face и какие ссылки пока заглушки: [docs/DATA_PATHS.md](docs/DATA_PATHS.md).
 

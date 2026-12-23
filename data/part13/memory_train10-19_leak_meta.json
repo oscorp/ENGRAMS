@@ -1,0 +1,32 @@
+{
+ "chunk": 2,
+ "train_chunks": [
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  2
+ ],
+ "windows": 1814959,
+ "first_x": 30,
+ "min_ctx": 15,
+ "max_seg": 60,
+ "max_rank": 15,
+ "zipf": 5,
+ "top_m": 25,
+ "g_mode": "strict",
+ "empty_g_%": 5.61,
+ "nnz": {
+  "g_left": 15507850,
+  "bag_left": 28981897,
+  "bag_right": 19919259
+ },
+ "MB_on_disk": 175,
+ "seconds": 141
+}
