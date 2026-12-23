@@ -247,7 +247,7 @@ How to read the numbers. Almost everywhere they are **top-1 accuracy** (@1): the
 | Switching by match depth | **98.67 % against 92.00 %**, 10 tasks won, 0 lost, p = 0.002 | 150 report tasks, non-strict dump | part 16 |
 | Matching the query to memory | same context boundary: 53.87 % against 22.54 %; same rank limit (15 and 15): 53.52 % against 41.55 % | leak, 284 tasks | part 13 |
 | Zipf weights in the continuation bag (where argmax is taken) | **46.83 % against 10.92 %** with linear weights | leak, 284 tasks | part 13 |
-| Linear weights in the selection bag (where cosine is computed) | **52.82 %** against 43.31 % for a binary bag and 3.52 % for a Zipf-weighted bag | leak, 284 tasks | part 12 |
+| Linear weights in the selection bag (where cosine is computed) | **52.82 %** against 43.31 % for a binary bag and 3.52 % for a Zipf-weighted bag. **Refined in part 12:** in a later configuration linear weights hardly differ from plain word counts: 68.75 % against 68.06 % (300 tasks, full memory, content words). The harm from Zipf weights stands | leak, 284 tasks | part 12 |
 | Masking the unknown word [UNK] | +3 points in every configuration | leak, 284 tasks | part 4 |
 
 The last two rows gave a rule worth remembering: **Zipf weights where argmax is taken; linear weights where cosine is computed.** Zipf weighting squeezes a vector down to the two or three nearest words, and the cosine between such vectors stops meaning anything.
@@ -262,7 +262,7 @@ The last two rows gave a rule worth remembering: **Zipf weights where argmax is 
 | PVS normalization (σ = 1 and σ = 1500) instead of L2 | identical to L2 | BPE, 1,000 positions | part 9 |
 | A constant exponent α instead of a(n) | 13.20 % against 13.47 % (top-100: 62.67 % against 62.93 %), practically no difference. The variant stays in the claims but brings no gain | lemmas, single matrix, context 30, 750 positions | part 11 |
 | Products of the matrices F, B, Fᵀ, Bᵀ (all 16 pairs) | the best, Bᵀ·B, gives 5 % against 19 % for F itself. Fᵀ·F is a word-similarity matrix, not a transition matrix, and does not inherit the predictive power of F | BPE, 200 fragments | part 10 |
-| A cloud instead of vector G for finding windows | 26.16 % against 48.55 % at top-1. But the correct answer is in the top-10 in 93.9 % of cases, so clouds became the first, cheap selection stage | leak, 344 tasks | part 12 |
+| A cloud instead of vector G for finding windows | 26.16 % against 48.55 % at top-1. But the correct answer is in the top-10 in 93.9 % of cases, so ~~clouds became the first, cheap selection stage~~ clouds are used for selection. (I found the mistake later, in part 12: the champion first takes the windows with the same last word, and the cloud chooses among them.) | leak, 344 tasks | part 12 |
 | A query cloud built from vector G rather than from summed cloud rows | 2.62 % against 26.16 %: the query and the windows must live in the same space | leak, 344 tasks | part 12 |
 | Column normalization in the selection cosine and in the cloud factor | does not help; it works only inside the G product. Even there the gain is on leak only (70.21 → 80.85 %); on gen there is none, the changes are fractions of a percent, at noise level | leak and gen | part 9 |
 | Replacing shared zeros with a constant of 0.01–0.1 when comparing clouds | the relative own-versus-other gap fell from 13.8 % to 0.3 % | cloud comparison | parts 4, 12 |
