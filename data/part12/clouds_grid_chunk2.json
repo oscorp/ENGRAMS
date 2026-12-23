@@ -1,0 +1,142 @@
+{
+ "meta": {
+  "train": "chunk 2",
+  "leak": false,
+  "queries": 2000,
+  "seconds": 59
+ },
+ "results": {
+  "мешок слов": {
+   "acc1": 5.55,
+   "percentile": 70.2814,
+   "cos_own": 0.1354,
+   "cos_other": 0.0762
+  },
+  "мешок слов, вес слова 1/частота^0.5": {
+   "acc1": 11.35,
+   "percentile": 76.1655,
+   "cos_own": 0.0017,
+   "cos_other": 0.0001
+  },
+  "облако F R=15 z=0 raw": {
+   "acc1": 0.8,
+   "percentile": 55.5577,
+   "cos_own": 0.9963,
+   "cos_other": 0.9965
+  },
+  "облако F R=15 z=0 raw | без общих слов": {
+   "acc1": 1.55,
+   "percentile": 50.6595,
+   "cos_own": 0.9877,
+   "cos_other": 0.988
+  },
+  "облако F R=15 z=0 l2c+l2r": {
+   "acc1": 4.55,
+   "percentile": 68.099,
+   "cos_own": 0.4357,
+   "cos_other": 0.3879
+  },
+  "облако F R=15 z=0 l2c+l2r | без общих слов": {
+   "acc1": 2.15,
+   "percentile": 54.666,
+   "cos_own": 0.2818,
+   "cos_other": 0.2766
+  },
+  "облако F R=15 z=2 l2r": {
+   "acc1": 1.95,
+   "percentile": 66.01,
+   "cos_own": 0.9167,
+   "cos_other": 0.9055
+  },
+  "облако F R=15 z=2 l2r | без общих слов": {
+   "acc1": 2.2,
+   "percentile": 55.6335,
+   "cos_own": 0.8921,
+   "cos_other": 0.8919
+  },
+  "облако F R=1 z=0 l1c+l2r": {
+   "acc1": 4.4,
+   "percentile": 69.8629,
+   "cos_own": 0.1616,
+   "cos_other": 0.104
+  },
+  "облако F R=1 z=0 l1c+l2r | без общих слов": {
+   "acc1": 1.45,
+   "percentile": 54.382,
+   "cos_own": 0.0199,
+   "cos_other": 0.0189
+  },
+  "облако F R=5 z=0 l1c+l2r": {
+   "acc1": 4.85,
+   "percentile": 69.0405,
+   "cos_own": 0.2537,
+   "cos_other": 0.1963
+  },
+  "облако F R=5 z=0 l1c+l2r | без общих слов": {
+   "acc1": 2.0,
+   "percentile": 54.8815,
+   "cos_own": 0.1015,
+   "cos_other": 0.0982
+  },
+  "облако F R=15 z=0 l1c+l2r": {
+   "acc1": 4.65,
+   "percentile": 68.786,
+   "cos_own": 0.3307,
+   "cos_other": 0.2754
+  },
+  "облако F R=15 z=0 l1c+l2r | без общих слов": {
+   "acc1": 2.35,
+   "percentile": 55.0775,
+   "cos_own": 0.173,
+   "cos_other": 0.1683
+  },
+  "облако F R=30 z=0 l1c+l2r": {
+   "acc1": 4.7,
+   "percentile": 68.7803,
+   "cos_own": 0.347,
+   "cos_other": 0.2927
+  },
+  "облако F R=30 z=0 l1c+l2r | без общих слов": {
+   "acc1": 2.5,
+   "percentile": 55.1695,
+   "cos_own": 0.1889,
+   "cos_other": 0.1843
+  },
+  "облако F R=15 z=1 l1c+l2r": {
+   "acc1": 4.85,
+   "percentile": 69.3027,
+   "cos_own": 0.2595,
+   "cos_other": 0.2039
+  },
+  "облако F R=15 z=1 l1c+l2r | без общих слов": {
+   "acc1": 1.95,
+   "percentile": 55.2985,
+   "cos_own": 0.1096,
+   "cos_other": 0.1061
+  },
+  "облако F R=15 z=2 l1c+l2r": {
+   "acc1": 4.65,
+   "percentile": 69.763,
+   "cos_own": 0.1941,
+   "cos_other": 0.1357
+  },
+  "облако F R=15 z=2 l1c+l2r | без общих слов": {
+   "acc1": 2.55,
+   "percentile": 55.7685,
+   "cos_own": 0.0504,
+   "cos_other": 0.0483
+  },
+  "облако F R=15 z=5 l1c+l2r": {
+   "acc1": 4.9,
+   "percentile": 69.9639,
+   "cos_own": 0.1608,
+   "cos_other": 0.1046
+  },
+  "облако F R=15 z=5 l1c+l2r | без общих слов": {
+   "acc1": 2.5,
+   "percentile": 55.549,
+   "cos_own": 0.0212,
+   "cos_other": 0.0203
+  }
+ }
+}
