@@ -37,7 +37,8 @@ ENGRAMS — модель языка, построенная на статист�
 | 11 | [Вектор G: геометрическое среднее — это «И»: вектор совместных активаций по контексту](docs/articles/ru/11_g_vector.md) | опубликована |
 | 12 | [Облака: смысл продолжения и смысл прошлого](docs/articles/ru/12_clouds.md) | опубликована |
 | 13 | [Память окон: что помнит каждое место корпуса и как найти нужное](docs/articles/ru/13_window_memory.md) | опубликована |
-| 14–17 | Воспоминание, n-граммы, переключение, чемпион целиком | впереди |
+| 14 | [Воспоминание облаками: как степень β превращает поиск в узнавание](docs/articles/ru/14_cloud_recall.md) | опубликована |
+| 15–17 | N-граммы, переключение, чемпион целиком | впереди |
 | 18–19 | Словарь: общая лексика и имена; итоги и открытые направления | впереди |
 
 ## Как запустить
@@ -55,7 +56,7 @@ python scripts/smoke_test.py                 # проверка конвейер
 
 | часть | команда |
 |---|---|
-| 1–13, рисунки | `python docs/figures/make_part01_figures.py` … `make_part13_figures.py` |
+| 1–14, рисунки | `python docs/figures/make_part01_figures.py` … `make_part14_figures.py` |
 | 2, рабочие 300 задач | `python scripts/part02/select_tasks.py` |
 | 3, корпус | `python scripts/fetch_data.py --what corpus`, проверка `python scripts/part03/check_manifest.py` |
 | 3, подготовка строки | `python scripts/part03/preprocess_v3.py --demo` |
@@ -69,6 +70,7 @@ python scripts/smoke_test.py                 # проверка конвейер
 | 11, вектор G | `python scripts/part11/g_vector.py` и `--leak` (полный масштаб — `--train-chunks 10-19` с `--leak` и без, после `fetch_data.py --what streams --chunks 10-19`) |
 | 12, облака | `python scripts/part12/clouds.py`, `--leak` и `--grid` (полный масштаб — `--train-chunks 10-19` с `--leak` и без, после `fetch_data.py --what streams --chunks 10-19`) |
 | 13, память окон | `python scripts/part13/build_memory.py`, `python scripts/part13/window_memory.py` и `--leak`, `python scripts/part13/word_order.py` (полный масштаб — `--train-chunks 10-19` с `--leak` и без, после `fetch_data.py --what streams --chunks 10-19`) |
+| 14, замыкание и β | `python scripts/part14/closure.py` и `--leak` (полный масштаб — `--train-chunks 10-19` с `--leak` и без, после `fetch_data.py --what streams --chunks 10-19`) |
 
 Где лежат данные, что скачивается с Hugging Face и какие ссылки пока заглушки: [docs/DATA_PATHS.md](docs/DATA_PATHS.md).
 

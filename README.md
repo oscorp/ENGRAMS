@@ -37,7 +37,8 @@ The project is published in 19 parts. Each part adds working code to this reposi
 | 11 | [The G vector: the geometric mean is an «AND», a vector of co-activations over the context](docs/articles/en/11_g_vector.md) | published |
 | 12 | [Clouds: the meaning of what follows and the meaning of the past](docs/articles/en/12_clouds.md) | published |
 | 13 | [Window memory: what every place of the corpus remembers and how to find the right one](docs/articles/en/13_window_memory.md) | published |
-| 14–17 | Recall, n-grams, switching, the champion end to end | planned |
+| 14 | [Recall through clouds: how the power β turns search into recognition](docs/articles/en/14_cloud_recall.md) | published |
+| 15–17 | N-grams, switching, the champion end to end | planned |
 | 18–19 | Vocabulary: general words vs names; results and open directions | planned |
 
 ## How to run
@@ -55,7 +56,7 @@ In Jupyter: `%pip install -r requirements.txt`, then `!python …` for each comm
 
 | part | command |
 |---|---|
-| 1–13, figures | `python docs/figures/make_part01_figures.py` … `make_part13_figures.py` |
+| 1–14, figures | `python docs/figures/make_part01_figures.py` … `make_part14_figures.py` |
 | 2, the working 300 tasks | `python scripts/part02/select_tasks.py` |
 | 3, corpus | `python scripts/fetch_data.py --what corpus`, check `python scripts/part03/check_manifest.py` |
 | 3, line preparation | `python scripts/part03/preprocess_v3.py --demo` |
@@ -69,6 +70,7 @@ In Jupyter: `%pip install -r requirements.txt`, then `!python …` for each comm
 | 11, the G vector | `python scripts/part11/g_vector.py` and `--leak` (full scale: `--train-chunks 10-19` with and without `--leak`, after `fetch_data.py --what streams --chunks 10-19`) |
 | 12, clouds | `python scripts/part12/clouds.py`, `--leak` and `--grid` (full scale: `--train-chunks 10-19` with and without `--leak`, after `fetch_data.py --what streams --chunks 10-19`) |
 | 13, window memory | `python scripts/part13/build_memory.py`, `python scripts/part13/window_memory.py` and `--leak`, `python scripts/part13/word_order.py` (full scale: `--train-chunks 10-19` with and without `--leak`, after `fetch_data.py --what streams --chunks 10-19`) |
+| 14, closure and β | `python scripts/part14/closure.py` and `--leak` (full scale: `--train-chunks 10-19` with and without `--leak`, after `fetch_data.py --what streams --chunks 10-19`) |
 
 Where the data lives, what is downloaded from Hugging Face and which links are still placeholders: [docs/DATA_PATHS.md](docs/DATA_PATHS.md).
 
