@@ -36,12 +36,12 @@ SH = [0, 1, 2, 3, 5, 10]
 
 T = {
  'ru': {
-  'f1_title': 'Две формы вместо счётчиков: неизвестной остаётся одна постоянная',
+  'f1_title': 'Две формы вместо счётчиков: остаётся одна постоянная, и её дают сами формы',
   'f1_panels': ['B: столбцы → строки (L1)\n= e^PMI / сумма строки', 'Y: строки → столбцы (L1)\n= e^PMI / сумма столбца',
                 'ln(B/Y) = b_c − a_t\n(решаем центровкой)', 'B · e^(a_t) · λ = e^PMI\n(здесь λ = {lam})'],
   'f1_foot': 'Расчёт, не замер: счётчики M = [[3,1,0],[0,2,2],[1,1,4]], N = 14. Счётчики в B и Y уже не хранятся.\n'
-             'Отношение двух форм зависит только от строки и столбца; решив его, получаем все поправки строк сразу. Остаётся одно число λ на всю таблицу —\n'
-             'его даёт любое одно известное значение: общее число пар N, один маргинал или одно известное значение PMI.',
+             'Отношение двух форм зависит только от строки и столбца; решив его, получаем все поправки строк сразу. Остаётся одно число λ на всю таблицу.\n'
+             'Его дают те же две формы: решаем Xᵀ·p̂ = 1 для X = B · e^(a_t), сумма p̂ равна λ. Уточнено 25.12.2026.',
   'f2_title': 'Восстановленный PMI совпадает с точным',
   'f2_x': 'точный PMI (по счётчикам)', 'f2_y': 'восстановленный по двум формам',
   'f2_leg': ['крупнейшая компонента носителя', 'малые компоненты: с постоянной крупнейшей — мимо (нужен свой якорь)'],
@@ -64,12 +64,12 @@ T = {
              'Граница V·A > 1 признаёт «выше среднего» {above} пар и совпадает со знаком PMI в {agree} — не лучше ответа «всегда да» (PMI > 0 у {pos}).',
  },
  'en': {
-  'f1_title': 'Two forms instead of counts: one constant stays unknown',
+  'f1_title': 'Two forms instead of counts: one constant is left, and the forms themselves give it',
   'f1_panels': ['B: columns → rows (L1)\n= e^PMI / row sum', 'Y: rows → columns (L1)\n= e^PMI / column sum',
                 'ln(B/Y) = b_c − a_t\n(solved by centring)', 'B · e^(a_t) · λ = e^PMI\n(here λ = {lam})'],
   'f1_foot': 'Computed, not measured: counts M = [[3,1,0],[0,2,2],[1,1,4]], N = 14. B and Y no longer hold the counts.\n'
-             'The ratio of the two forms depends only on the row and the column; solving it gives all row corrections at once. One number λ remains for the whole table —\n'
-             'any single known value gives it: the total number of pairs N, one marginal, or one known PMI value.',
+             'The ratio of the two forms depends only on the row and the column; solving it gives all row corrections at once. One number λ remains for the whole table.\n'
+             'The same two forms give it: solve Xᵀ·p̂ = 1 for X = B · e^(a_t); the sum of p̂ is λ. Refined 25.12.2026.',
   'f2_title': 'Restored PMI matches the exact one',
   'f2_x': 'exact PMI (from counts)', 'f2_y': 'restored from two forms',
   'f2_leg': ['largest component of the support', 'small components: with the largest one\'s constant — off (need their own anchor)'],

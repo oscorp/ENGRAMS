@@ -24,7 +24,7 @@ One can keep next to the table a single column of numbers: one number per contex
 
 ### P3. Two tables instead of a cheat sheet
 
-One can divide in two orders: first by columns, then by rows, or the other way round. If both tables are kept, comparing them gives all the corrections at once. One number for the whole table remains unknown. An example. Two sellers record the same purchases, each in their own units. Comparing many identical purchases, one can find all the conversion rates except one common factor. To find that one too, a single real total is enough.
+One can divide in two orders: first by columns, then by rows, or the other way round. If both tables are kept, comparing them gives all the corrections at once. ~~One number for the whole table remains unknown.~~ One number for the whole table is left to find, and the same two tables give it. An example. Two sellers record the same purchases, each in their own units. Comparing many identical purchases, one can find all the conversion rates except one common factor. ~~To find that one too, a single real total is enough.~~ That one can be found too, without asking for anything else. In the table "how many times more often than chance", the average of every column, with each context word counted as many times as it occurred, always equals one. Only one common factor fits. (I found the error later; the result was refined on 25.12.2026, details in section 3.)
 
 ### P4. When this does not work
 
@@ -84,9 +84,9 @@ defined on every non-zero cell. It is solved by iterative centring: in turn, sub
 
   e^PMI = B · e^(a_t) · λ,
 
-where λ is **one** unknown constant for the whole matrix instead of a hundred thousand.
+where λ is **one** ~~unknown~~ constant for the whole matrix instead of a hundred thousand. It, too, is found from the two forms (refined 25.12.2026, see below).
 
-![Two forms instead of counts: one constant stays unknown](../../figures/en/p10_fig01_two_forms.png)
+![Two forms instead of counts: one constant is left, and the forms themselves give it](../../figures/en/p10_fig01_two_forms.png)
 
 Figure 1 shows a 3×3 example (computed, not measured). Cell (0, 1): B = 0.250, e^(a₀) = 1.155, λ = 3.029, and 0.250 · 1.155 · 3.029 = 0.875 — the same e^PMI as in part 9.
 
@@ -94,7 +94,19 @@ Consequences:
 
 1. **The order of all pairs by PMI is known exactly**, including pairs from different rows and columns. A single form does not give this.
 2. The independence boundary reduces to one threshold θ = −log λ.
-3. θ is found from any single known value: the total number of pairs N, one row or column total, one known PMI value. An external estimate of the share of pairs above the boundary also works, but more coarsely (section 6).
+3. ~~θ is found from any single known value: the total number of pairs N, one row or column total, one known PMI value. An external estimate of the share of pairs above the boundary also works, but more coarsely (section 6).~~ θ is found from the two forms themselves, without a single external value. A known N or one known total only gives it faster. (I found the error later; the result was refined on 25.12.2026.)
+
+**How to find λ without external values (refined 25.12.2026).** Let p(t) = R_t / N be the share of the context word in the text. In e^PMI the average of every column with weights p(t) is exactly 1:
+
+  Σ_t p(t) · e^PMI(t, c) = Σ_t M[t, c] / C_c = 1.
+
+After the centring the matrix X = B · e^(a_t) = e^PMI / λ is known. I solve the system Xᵀ·p̂ = 1. It is satisfied by p̂ = λ·p, and all p(t) sum to 1, so
+
+  λ = Σ_t p̂(t).
+
+Even if the system has several solutions, their sum is the same. The same rule holds for rows: X·q̂ = 1. Hence Σp̂ = p̂ᵀ·X·q̂ = Σq̂ for any solution p̂.
+
+In the 3×3 example p̂ = (0.865, 0.865, 1.298), the sum is 3.029 — the same λ as in Figure 1. On 15 rank matrices of chunk 2, after 1,000 iteration steps, the error of ln λ within the largest component is at most 3.5·10⁻⁵. Relative to N of the whole chunk it is 2.5·10⁻⁴ … 7.7·10⁻⁴: the small islands (0.02–0.08% of occurrences) are not included in this count. I have not measured this step on the whole corpus.
 
 The value of λ itself depends on how the centring solution is pinned: a and b are defined up to a common shift. In my calibration (the centring starts from zeros) λ·V on chunk 2 comes out as 2.1–3.1·10⁹. This is a property of the calibration, not of the data, so a single value of λ carries no meaning.
 
@@ -103,6 +115,8 @@ The value of λ itself depends on how the centring solution is pinned: a and b a
 *In plain words: P4.*
 
 The solution is unique up to one constant only if **the bipartite graph of the support is connected**. The graph's vertices are rows and columns, its edges are non-zero cells. If the graph falls apart, every piece has its own constant, and pairs from different pieces cannot be compared. Connectivity is checked in one pass over the non-zero cells.
+
+Refinement of 25.12.2026: the method of section 3 finds the constant of every piece, but relative to the total of that piece alone. To compare pairs from different pieces one must know what share of all occurrences each piece holds. The two forms do not tell this.
 
 | | components | pairs outside the largest | centring iterations |
 |---|---:|---:|---:|
@@ -200,6 +214,7 @@ In the sum of values it scored higher than exact PMI (gen 8.51% at z = 0, leak 4
 
 - **16 matrix compositions, January 2026.** On BPE (vocabulary 32,041, one neighbour matrix, L2 normalisation) I multiplied the normalised F, B, Fᵀ and Bᵀ in all 16 ways. I hoped that Fᵀ·F would inherit the predictive power of F while also giving a word-similarity matrix for clustering. The best composition, Bᵀ·B, gave 5.0% @1 against 19.0% for F itself; Fᵀ·F gave 2.5%. All eight compositions with a column-normalised matrix on the right gave 0–0.5%. At the time I explained the failure by the lack of a probabilistic meaning in such a matrix. Now it is clearer: a column-normalised form knows a link only up to its own constant in every column (section 1). Without the correction its values in different columns are not comparable. The sample was small: 200 fragments, 5% is 10 hits.
 - The value of λ is easy to take for a property of the data. In August I noticed that λ was close to 1/V. In fact λ depends on how the centring solution is pinned and means nothing on its own (section 3).
+- I believed that λ necessarily requires at least one real total. This is wrong: e^PMI has an internal rule, the weighted average of every column is 1, and it pins λ (refined 25.12.2026, section 3).
 - The 1/V anchor is easy to compute "over the whole vocabulary". In a small chunk half of the rows are empty, and the boundary drifts. But dividing by the number of non-empty rows does not make it a global boundary either (section 8).
 - The ratio of the two forms cannot be used as a weight: it is a rank-1 matrix (part 9). It is useful only as an equation for the corrections.
 - "Storage without counts" does not mean "less memory". The correction vector is tiny, but the normalised matrix weighs as much as the counts, and two forms twice as much as one.
@@ -213,6 +228,7 @@ In the sum of values it scored higher than exact PMI (gen 8.51% at z = 0, leak 4
 | Restoration from two forms, whole corpus (new measurement, repeat of August) | deviation 2.1·10⁻¹³ … 1.4·10⁻¹²; order violations 0 of 2 M per matrix; 200 s for four matrices | R01, R02, R08, R15; 256 M non-zeros |
 | The same in August 2026 | deviation 10⁻¹⁵ … 10⁻¹³; violations 0 of 30.9–47.5 M pairs | the same matrices, 212 s |
 | The same, chunk 2 (new measurement) | deviation ≤ 3.3·10⁻¹²; violations 0 of 29,995,178 | 15 rank matrices, 8.6 M non-zeros |
+| The constant λ from the two forms themselves, no external values (measured 25.12.2026) | error of ln λ ≤ 3.5·10⁻⁵ within the largest component; 2.5·10⁻⁴ … 7.7·10⁻⁴ relative to N of the whole chunk | chunk 2, 15 matrices, 1,000 steps |
 | Storing one form and a correction vector (new measurement) | error ≤ 4.7·10⁻¹⁵ (float64), ≤ 6.0·10⁻⁸ (matrix in float32); order violations 0 | chunk 2, 15 matrices |
 | Restored PMI in the sum of values (new measurement) | matched exact PMI on every task: 2.41% (gen), 7.06% (leak), 1.60% (training 10–19), z = 2 | 2,820 tasks |
 | Shifting the zero of PMI in the sum (new measurement) | monotone growth up to the strict product: leak 24.72 → 68.23% at s = 10 (product 69.40); training 10–19: 1.06 → 8.09% = product 8.09 | z = 0, 2,820 tasks |
@@ -231,6 +247,7 @@ In the sum of values it scored higher than exact PMI (gen 8.51% at z = 0, leak 4
 
 - The sum of shifted PMI on leak with training on 10–19, and a finer grid of shifts at z = 2.
 - Pruning a matrix by a single PMI threshold to save memory: now that the order of all pairs is known, it can be done over the whole matrix instead of row by row.
+- The constant λ from the two forms themselves on whole-corpus matrices (the refinement of 25.12.2026 is checked on chunk 2).
 - Restoration from two forms whose second step is L2 (here only L1).
 
 ## 11. How to reproduce
@@ -241,6 +258,7 @@ Everything runs from the root of the clone; default paths are repository folders
 |---|---|---|
 | `python scripts/part10/pmi_restore.py --selftest` | 3×3 example and random matrices 60, 150, 500 | seconds |
 | `python scripts/part10/pmi_restore.py` | restoration on 15 rank matrices of chunk 2, storage, 1/V anchor, sum of PMI on gen and leak (sections 2–8) | ~3.5 min |
+| `python scripts/part10/pmi_restore.py --constant` | the constant λ from the two forms themselves (section 3, refinement of 25.12.2026) | ~1 min |
 | `python docs/figures/make_part10_figures.py` | figures of this part | seconds |
 
 Full scale:
@@ -251,7 +269,7 @@ Full scale:
 | `python scripts/part10/pmi_restore.py --train-chunks 10-19` | sum of PMI with training on chunks 10–19, test — 2,820 tasks of chunk 2 (gen) |
 | `python scripts/part10/pmi_restore.py --raw <matrix>.npz` | restoration and check on any ready count matrix (scipy.sparse) |
 
-The whole-corpus matrices R01–R15 are not in the repository: 45–79 M non-zeros each. The results behind the tables and figures are in `data/part10/` (`pmi_restore_chunk2.json`, `pmi_restore_train10-19.json`, `restore_full_corpus.json`); the script writes its results to `data/work/part10/`.
+The whole-corpus matrices R01–R15 are not in the repository: 45–79 M non-zeros each. The results behind the tables and figures are in `data/part10/` (`pmi_restore_chunk2.json`, `pmi_constant_chunk2.json`, `pmi_restore_train10-19.json`, `restore_full_corpus.json`); the script writes its results to `data/work/part10/`.
 
 ## 12. What comes next
 

@@ -8,14 +8,17 @@ pmi_restore.py — PMI без счётчиков: восстановление �
   Y = «строки → столбцы»:  Y = exp(PMI) / colsum(exp PMI)
   log(B/Y) = b_c − a_t  — решается итеративной центровкой на носителе;
   PMI = log B + a_t + θ, где θ — одна постоянная на компоненту связности двудольного графа носителя.
+Постоянная θ без внешнего итога (уточнение 25.12.2026): X = B·exp(a_t) = exp(PMI)/exp(θ). Взвешенное по частотам строк
+среднее каждого столбца exp(PMI) равно 1, поэтому решение Xᵀ·p̂ = 1 имеет сумму Σp̂ = exp(θ).
 Проверка по истинному PMI (только для отчёта): отклонение от постоянной, нарушения порядка на 2 млн случайных пар.
 
 Режимы (из корня репозитория):
   python scripts/part10/pmi_restore.py --selftest           # пример 3×3 и случайные матрицы, секунды
   python scripts/part10/pmi_restore.py                      # фрагмент 2: 15 ранговых матриц + сумма PMI, gen и leak, ≈ 6 мин
   python scripts/part10/pmi_restore.py --train-chunks 10-19 # обучение на фрагментах 10–19, задачи фрагмента 2 (gen)
+  python scripts/part10/pmi_restore.py --constant           # постоянная θ из самих двух форм, 15 ранговых матриц фрагмента 2, ≈ 1 мин
   python scripts/part10/pmi_restore.py --raw путь/delta_F_R01.npz   # одна готовая матрица счётчиков (scipy.sparse .npz)
-Итог: data/work/part10/pmi_restore[_train10-19|_raw].json
+Итог: data/work/part10/pmi_restore[_train10-19|_raw].json, для --constant — pmi_constant_chunk2.json
 Нули нигде не заменяются: деление только на ненулевые суммы, логарифм только от хранимых значений.
 """
 import os, sys, json, time, argparse
@@ -72,6 +75,27 @@ def restore(M, rng, check=True, n_pairs=2_000_000):
     return out
 
 
+def find_constant(o, iters=1000, tol=1e-10):
+    """θ из самих двух форм, без N и итогов. Крупнейшая компонента; p̂ > 0, p ← p·(X·(1/Xᵀp))/(X·1).
+    Точное p̂ = exp(θ)·p(t); Σp̂ = exp(θ)·(доля пар компоненты)."""
+    mk = o['comp'] == o['big']
+    _, i = np.unique(o['row'][mk], return_inverse=True); _, j = np.unique(o['col'][mk], return_inverse=True)
+    g = o['est'][mk].mean()                                   # только масштаб вычислений
+    X = sp.csr_matrix((np.exp(o['est'][mk] - g), (i, j))); Xt = X.T.tocsr()
+    s = np.asarray(X.sum(1)).ravel(); p = 1.0 / s; p *= X.shape[1] / (Xt @ p).sum()
+    for it in range(1, iters + 1):
+        y = Xt @ p; p *= (X @ (1.0 / y)) / s
+        if it % 10 == 0 and np.max(np.abs(Xt @ p - 1)) < tol:
+            break
+    theta = float(np.log(p.sum()) - g); st = {'steps': it, 'theta_from_two_forms': theta}
+    if 'data' in o:                                           # сравнение с истиной — только для отчёта
+        mass = float(o['data'][mk].sum() / o['N'])
+        st.update({'pair_share_of_component': mass, 'theta_true': float(o['theta']),
+                   'log_error_within_component': float(theta - o['theta'] - np.log(mass)),
+                   'log_error_vs_total_N': float(theta - o['theta'])})
+    return st
+
+
 def storage_check(o, V):
     """Одна форма «столбцы L1 → строки L2» + вектор ρ (float64); та же форма в float32."""
     row, data, R, C, N = o['row'], o['data'], o['R'], o['C'], o['N']
@@ -104,6 +128,9 @@ def selftest():
         print(f"{n}×{n}: ненулевых {s['nnz']}, компонент {s['components']}, итераций {s['iterations']}, "
               f"отклонение {s['max_dev_from_const']:.1e}, нарушений {s['order_violations']}")
         ok &= s['max_dev_from_const'] < 1e-9 and s['order_violations'] == 0
+        if n == 3:
+            k = find_constant(o); print(f"     постоянная из двух форм: ошибка ln λ {k['log_error_within_component']:.1e} за {k['steps']} шагов")
+            ok &= abs(k['log_error_within_component']) < 1e-9
     print('САМОПРОВЕРКА', 'ПРОЙДЕНА' if ok else 'НЕ ПРОЙДЕНА')
     return ok
 
@@ -111,6 +138,7 @@ def selftest():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--selftest', action='store_true')
+    ap.add_argument('--constant', action='store_true', help='только постоянная θ из двух форм, фрагмент 2')
     ap.add_argument('--raw', default='', help='готовая матрица счётчиков .npz: только восстановление и проверка')
     ap.add_argument('--stream', default=os.path.join(ROOT, 'data/streams_v3/lemmas_npy_v3/chunk_000002.npy'))
     ap.add_argument('--streams-dir', default=os.path.join(ROOT, 'data/streams_v3/lemmas_npy_v3'))
@@ -127,7 +155,8 @@ def main():
     res = {'meta': {'script': 'scripts/part10/pmi_restore.py', 'R': a.R, 'rule': 'sentence end (4 marks), hinge',
                     'consumer': 'sum over context rows of w_d * value, w_d = (1/d)^z; candidates absent from all rows excluded'}}
     if a.raw:
-        o = restore(sp.load_npz(a.raw), rng); s = o['stats']; s['seconds'] = round(time.time() - t0, 1)
+        o = restore(sp.load_npz(a.raw), rng); s = o['stats']; s['constant'] = find_constant(o)
+        s['seconds'] = round(time.time() - t0, 1)
         res['raw'] = {os.path.basename(a.raw): s}; print(s)
         out = a.out or os.path.join(ROOT, 'data/work/part10/pmi_restore_raw.json')
         os.makedirs(os.path.dirname(out), exist_ok=True); json.dump(res, open(out, 'w'), ensure_ascii=False, indent=1)
@@ -137,6 +166,17 @@ def main():
     l2i = json.load(open(a.lemma2id, encoding='utf-8')); V = max(l2i.values()) + 1
     SE = {l2i[c] for c in SENTENCE_END_CHARS if c in l2i}; cs, _ = sep_cumsum(ids, SE)
     R = a.R
+
+    if a.constant:
+        del res['meta']['consumer']; res['constant_chunk2'] = {}
+        for d in range(1, R + 1):
+            k = find_constant(restore(count_pairs([(ids, cs, 0, N)], d, V), rng)); res['constant_chunk2'][d] = k
+            print(f"d={d:2d}: шагов {k['steps']}, ошибка ln λ внутри компоненты {k['log_error_within_component']:+.1e}, "
+                  f"относительно всего N {k['log_error_vs_total_N']:+.1e}, доля пар компоненты {100 * k['pair_share_of_component']:.3f}%", flush=True)
+        res['meta']['seconds'] = round(time.time() - t0, 1)
+        out = a.out or os.path.join(ROOT, 'data/work/part10/pmi_constant_chunk2.json')
+        os.makedirs(os.path.dirname(out), exist_ok=True); json.dump(res, open(out, 'w'), ensure_ascii=False, indent=1)
+        print('→', out); return
 
     # ---- 1. восстановление на матрицах всего фрагмента 2
     if not a.train_chunks:

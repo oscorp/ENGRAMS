@@ -97,7 +97,7 @@ The orders do not commute: l2r(l1c(M)) ≠ l1c(l2r(M)). These are not two differ
 
 **Check on chunk 2.** For the champion's double normalisation (columns L1 → rows L2), the spread of the residual log(result) − PMI within each row is at most 3.6·10⁻¹⁵ on all 15 matrices. For the reverse order (rows L1 → columns L1) the same holds within each column.
 
-If both orders are stored, only one unknown constant remains for the whole matrix instead of one per row. That is part 10.
+If both orders are stored, ~~only one unknown constant remains for the whole matrix instead of one per row~~ one constant remains for the whole matrix instead of one per row, and it, too, is found from the two forms (refined 25.12.2026). That is part 10.
 
 ## 4. Which normalisation each consumer needs: product and cosine
 
@@ -300,7 +300,7 @@ The results used for the figures are in `data/part09/` (`norm_pmi_chunk2.json`, 
 
 ## 11. What comes next
 
-Part 10 — PMI without counts. If the normalised forms of both orders are stored, PMI is restored up to one constant for the whole matrix, and the global order of all pairs becomes known exactly. There, too, is the condition under which this holds (connectivity of the support) and the check on four matrices of the full corpus.
+Part 10 — PMI without counts. If the normalised forms of both orders are stored, PMI is restored ~~up to one constant for the whole matrix~~ completely, including its zero (refined 25.12.2026, the zero is checked on chunk 2), and the global order of all pairs becomes known exactly. There, too, is the condition under which this holds (connectivity of the support) and the check on four matrices of the full corpus.
 
 ---
 

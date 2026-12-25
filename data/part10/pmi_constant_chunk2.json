@@ -1,0 +1,130 @@
+{
+ "meta": {
+  "script": "scripts/part10/pmi_restore.py",
+  "R": 15,
+  "rule": "sentence end (4 marks), hinge",
+  "seconds": 72.0
+ },
+ "constant_chunk2": {
+  "1": {
+   "steps": 1000,
+   "theta_from_two_forms": 10.142223723610831,
+   "pair_share_of_component": 0.999568599081992,
+   "theta_true": 10.142620163469106,
+   "log_error_within_component": 3.505413988033932e-05,
+   "log_error_vs_total_N": -0.0003964398582745332
+  },
+  "2": {
+   "steps": 1000,
+   "theta_from_two_forms": 10.337795775377625,
+   "pair_share_of_component": 0.9995754671319422,
+   "theta_true": 10.338211272129339,
+   "log_error_within_component": 9.126255934364935e-06,
+   "log_error_vs_total_N": -0.0004154967517138175
+  },
+  "3": {
+   "steps": 1000,
+   "theta_from_two_forms": 10.308907726913356,
+   "pair_share_of_component": 0.9997481080251421,
+   "theta_true": 10.309155775547154,
+   "log_error_within_component": 3.875071171501824e-06,
+   "log_error_vs_total_N": -0.00024804863379834785
+  },
+  "4": {
+   "steps": 1000,
+   "theta_from_two_forms": 10.31426006130687,
+   "pair_share_of_component": 0.9997155255386455,
+   "theta_true": 10.31453984863125,
+   "log_error_within_component": 4.727607508754725e-06,
+   "log_error_vs_total_N": -0.0002797873243807203
+  },
+  "5": {
+   "steps": 1000,
+   "theta_from_two_forms": 10.294662889005096,
+   "pair_share_of_component": 0.9997242386543405,
+   "theta_true": 10.294934821458154,
+   "log_error_within_component": 3.86692175244162e-06,
+   "log_error_vs_total_N": -0.00027193245305845437
+  },
+  "6": {
+   "steps": 1000,
+   "theta_from_two_forms": 10.28582178133377,
+   "pair_share_of_component": 0.99964979980594,
+   "theta_true": 10.286171875657628,
+   "log_error_within_component": 1.6720460975299615e-07,
+   "log_error_vs_total_N": -0.00035009432385813
+  },
+  "7": {
+   "steps": 1000,
+   "theta_from_two_forms": 10.240256210586983,
+   "pair_share_of_component": 0.9996761771120712,
+   "theta_true": 10.240576883770032,
+   "log_error_within_component": 3.2021468325277996e-06,
+   "log_error_vs_total_N": -0.00032067318304918047
+  },
+  "8": {
+   "steps": 1000,
+   "theta_from_two_forms": 10.223764826735945,
+   "pair_share_of_component": 0.9995993106785402,
+   "theta_true": 10.224161124947905,
+   "log_error_within_component": 4.4714069158847e-06,
+   "log_error_vs_total_N": -0.0003962982119602998
+  },
+  "9": {
+   "steps": 1000,
+   "theta_from_two_forms": 10.190168546117677,
+   "pair_share_of_component": 0.999603407421557,
+   "theta_true": 10.190561681222427,
+   "log_error_within_component": 3.5361373291704977e-06,
+   "log_error_vs_total_N": -0.00039313510474947577
+  },
+  "10": {
+   "steps": 1000,
+   "theta_from_two_forms": 10.158041012031328,
+   "pair_share_of_component": 0.9995345455964794,
+   "theta_true": 10.158505427532933,
+   "log_error_within_component": 1.1472594408926595e-06,
+   "log_error_vs_total_N": -0.0004644155016055862
+  },
+  "11": {
+   "steps": 1000,
+   "theta_from_two_forms": 10.117661477613108,
+   "pair_share_of_component": 0.9995220331201699,
+   "theta_true": 10.118139629296884,
+   "log_error_within_component": -7.054136610268064e-08,
+   "log_error_vs_total_N": -0.0004781516837759625
+  },
+  "12": {
+   "steps": 1000,
+   "theta_from_two_forms": 10.080959427383572,
+   "pair_share_of_component": 0.999461394492477,
+   "theta_true": 10.081495786733425,
+   "log_error_within_component": 2.39125771957986e-06,
+   "log_error_vs_total_N": -0.0005363593498532992
+  },
+  "13": {
+   "steps": 1000,
+   "theta_from_two_forms": 10.039936207901574,
+   "pair_share_of_component": 0.999441143026168,
+   "theta_true": 10.040494959762553,
+   "log_error_within_component": 2.613316172524194e-07,
+   "log_error_vs_total_N": -0.0005587518609786457
+  },
+  "14": {
+   "steps": 1000,
+   "theta_from_two_forms": 10.005912287766833,
+   "pair_share_of_component": 0.9993866543823544,
+   "theta_true": 10.00652373874813,
+   "log_error_within_component": 2.082809718628232e-06,
+   "log_error_vs_total_N": -0.0006114509812977786
+  },
+  "15": {
+   "steps": 1000,
+   "theta_from_two_forms": 9.970259897384885,
+   "pair_share_of_component": 0.9992354976432528,
+   "theta_true": 9.971025186071744,
+   "log_error_within_component": -4.939491580606978e-07,
+   "log_error_vs_total_N": -0.0007652886868587672
+  }
+ }
+}
