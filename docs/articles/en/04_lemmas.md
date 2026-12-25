@@ -137,7 +137,7 @@ In v2 a lemma outside the vocabulary was dropped. Two words separated by a rare 
 But `[UNK]` has a cost: it is the most frequent "object" after the comma and the full stop, and it means nothing. Two things had to be done.
 
 1. **A mask on the output.** `[UNK]` is removed from the answer candidates. Without the mask it took the top places and pushed the correct answer out. On leak (284 tasks, fragment 1) the mask gave +3.2 points to the best head (71.48 → 74.65 % at first place) and +2.8 to the candidate pool (38.03 → 40.85 %). Since then the mask is a mandatory setting of every measurement.
-2. **No matching in the n-gram search.** The continuation search looks for places in the corpus where the tail of the context matches. Without a ban any `[UNK]` would match any `[UNK]`, and the match depth, the confidence marker (part 15), would be false. So a position with `[UNK]` never counts as a match, `[UNK]` is never a continuation, and tasks whose target is `[UNK]` are excluded from the task set (part 2).
+2. **No matching in the n-gram search.** The continuation search looks for places in the corpus where the tail of the context matches. Without a ban any `[UNK]` would match any `[UNK]`, and the match depth, the confidence marker (part 15), would be false. So ~~a position with `[UNK]` never counts as a match~~ `[UNK]` breaks the match chain; the exception is the last query word: it may be `[UNK]`, and then the search starts from places after `[UNK]` (I found this mistake later, in part 15, when I went through the search code). `[UNK]` is never a continuation, and tasks whose target is `[UNK]` are excluded from the task set (part 2).
 
 The `[UNK]` row and column remain in the matrices themselves: 55 million occurrences take part in counting. Whether to zero them has not been tested.
 
@@ -189,7 +189,7 @@ Another question from the discussion is the context from 100 objects back. A win
 | `[UNK]` instead of dropping | distances in the stream match the text (except numbers) | effect on accuracy not measured separately: v2 and v3 are not comparable, they have different vocabularies and ids | section 6 |
 | Model `ru_core_news_lg` instead of `sm` | `sm` parses «чём-то» (something) as two nouns (with gender and case on a particle), `lg` as a pronoun | one example, not a measurement | — |
 | Rebuilding the fragment 2 streams in a clean environment from the published code and vocabulary | all three streams matched the originals byte for byte: 1,815,018 objects, morphology and sentence boundaries | 27.11.2026, spaCy 3.8.18, model `ru_core_news_lg` 3.8.0, 1 process, 5 min; other fragments not rebuilt | section 10 |
-| No `[UNK]` matching in the n-gram search | without it any `[UNK]` would match any other and give a false depth | necessary by construction; cost not measured | section 6 |
+| No `[UNK]` matching in the n-gram search | without it any `[UNK]` would match any other and give a false depth | ~~necessary by construction; cost not measured~~ cost measured in part 15: on leak the ban costs 5 points (94.68 vs 99.75 % with the rule "`[UNK]` matches `[UNK]`", 2,820 tasks), on gen there is no difference (30.18 vs 30.07 %) (note added later, in part 15) | section 6 |
 
 ### What did not work: errors
 
@@ -206,7 +206,7 @@ Another question from the discussion is the context from 100 objects back. A win
 
 - **How many numbers dropped out of the stream** and how this affects prediction (section 3).
 - **The `[UNK]` row and column in the matrices.** The output mask is tested; zeroing during counting is not.
-- **The cost of the `[UNK]` ban in n-grams**: how much the depth would be inflated without it.
+- ~~**The cost of the `[UNK]` ban in n-grams**: how much the depth would be inflated without it.~~ Measured in part 15: on leak the ban costs 5 points; on gen the false depth is small and overall accuracy does not change (note added later, in part 15).
 - **The optimal vocabulary size.** 5.13 % `[UNK]` is the cost of 100,000 entries; what the tail is made of is part 18.
 - **Choice of lemmatiser.** spaCy was compared with other lemmatisers later, on the next version's recipe (part 18). There is no comparison for v3.
 - **Reliable evaluation by meaning** instead of exact lemma match (section 8).

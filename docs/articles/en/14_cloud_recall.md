@@ -160,7 +160,7 @@ The break comes at about eight replacements: the cosine of the own window falls 
 
 ~~Key G does not forgive errors: with β = 32 it falls from 64.67 to 41.00 % already at five replacements.~~ Key G with closure holds too: at five replacements it goes down from 87.67 to 82.33 %. (I found this mistake later, when I counted the matrices on chunks 10–19: the earlier conclusion was a consequence of the small matrices of one chunk, where the query's G vector is often empty.) The cloud is still ahead.
 
-So recall through clouds has a place of its own: **remembering from an inexact cue**.
+So recall through clouds has a place of its own: ~~**remembering from an inexact cue**~~ **remembering when query words dropped out or were reordered**. If words are only replaced, an n-gram that forgives up to three to five foreign words recalls better than the cloud: with five replacements 96.67–100 % vs 92.22 % for the cloud on chunk-2 matrices (91.45 % in the table above). If words dropped out or were shuffled, everything shifts, and forgiveness does not help; the cloud holds 93 %. (I found this mistake later, in part 15: here I compared the cloud only with the plain n-gram.)
 
 ## 6. How many windows to call
 
