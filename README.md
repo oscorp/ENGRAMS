@@ -16,7 +16,7 @@ Champion on lemmas of Russian Wikipedia (about 1.1 billion objects, vocabulary o
 | composition over window memory, β = 32 | 92.00 | 26.00 |
 | switching by match depth | 98.67* | — |
 
-\* measured on 150 report tasks of a non-strict dump: +10/−0 against the best fixed blend (92.00), p = 0.002. *leak*: the task's window is in memory; *gen*: a ±30 neighbourhood of the task is excluded. The memory covers ~~about 0.7%~~ about 0.34% of the corpus, which is why gen is low; see part 19.
+\* measured on 150 report tasks of a non-strict dump: +10/−0 against the best fixed blend (92.00), p = 0.002. New run of the champion on 2,820 tasks (part 16): 98.33 against 94.43 for the n-gram alone on leak, 27.91 against 31.56 on gen; the two-sign rule is in part 16. *leak*: the task's window is in memory; *gen*: a ±30 neighbourhood of the task is excluded. The memory covers ~~about 0.7%~~ about 0.34% of the corpus, which is why gen is low; see part 19.
 
 ## The series
 
@@ -39,7 +39,8 @@ The project is published in 19 parts. Each part adds working code to this reposi
 | 13 | [Window memory: what every place of the corpus remembers and how to find the right one](docs/articles/en/13_window_memory.md) | published |
 | 14 | [Recall through clouds: how the power β turns search into recognition](docs/articles/en/14_cloud_recall.md) | published |
 | 15 | [Recall by n-grams: match depth as a measure of familiarity](docs/articles/en/15_ngram_recall.md) | published |
-| 16–17 | Switching, the champion end to end | planned |
+| 16 | [Switching: when to recall verbatim and when by meaning](docs/articles/en/16_switching.md) | published |
+| 17 | The champion end to end | planned |
 | 18–19 | Vocabulary: general words vs names; results and open directions | planned |
 
 ## How to run
@@ -57,7 +58,7 @@ In Jupyter: `%pip install -r requirements.txt`, then `!python …` for each comm
 
 | part | command |
 |---|---|
-| 1–15, figures | `python docs/figures/make_part01_figures.py` … `make_part15_figures.py` |
+| 1–16, figures | `python docs/figures/make_part01_figures.py` … `make_part16_figures.py` |
 | 2, the working 300 tasks | `python scripts/part02/select_tasks.py` |
 | 3, corpus | `python scripts/fetch_data.py --what corpus`, check `python scripts/part03/check_manifest.py` |
 | 3, line preparation | `python scripts/part03/preprocess_v3.py --demo` |
@@ -73,6 +74,7 @@ In Jupyter: `%pip install -r requirements.txt`, then `!python …` for each comm
 | 13, window memory | `python scripts/part13/build_memory.py`, `python scripts/part13/window_memory.py` and `--leak`, `python scripts/part13/word_order.py` (full scale: `--train-chunks 10-19` with and without `--leak`, after `fetch_data.py --what streams --chunks 10-19`) |
 | 14, closure and β | `python scripts/part14/closure.py` and `--leak` (full scale: `--train-chunks 10-19` with and without `--leak`, after `fetch_data.py --what streams --chunks 10-19`) |
 | 15, n-grams and depth | `python scripts/part15/ngram.py` and `--leak --cloud` (memory from 1 to 584 chunks: `--memory-chunks 0-583`, after `fetch_data.py --what streams`); why clouds: `python scripts/part15/cloud_compare.py` |
+| 16, switching | `python scripts/part16/switching.py`, `python scripts/part16/writing.py`: tables from the champion's ready answers and texts |
 
 Where the data lives, what is downloaded from Hugging Face and which links are still placeholders: [docs/DATA_PATHS.md](docs/DATA_PATHS.md).
 

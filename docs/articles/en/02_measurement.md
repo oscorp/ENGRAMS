@@ -105,6 +105,8 @@ One task is worth 100/N percentage points. On 300 tasks that is 0.33 points, on 
 
 An example is the switch between recall and composition from part 1. The 300-task set is split in half. The depth threshold was tuned on the first half. Four marker variants were tried, so the significance threshold is 0.05 / 4 = 0.0125. On the second, report half (150 tasks) the switch gave 98.67 % against 92.00 % for a fixed blend of the two heads: 10 tasks won, 0 lost, p = 0.002. This is below 0.0125, so the result was accepted.
 
+**Refined in part 16.** The comparison should have been with the strongest of the simple ways. N-gram recall alone gave 94.00 % on the same tasks, and against it the switch won 8 tasks and lost 1: p = 0.039, which does not pass the threshold of 0.0125 (I found this mistake later, while preparing part 16). A new run of the champion on 2,820 tasks of familiar text confirms the gain: 98.33 against 94.43 %, 127 won, 17 lost.
+
 ## 5. Compare like with like
 
 Two numbers are compared only if they share the memory, the task set, the context length, the normalisation and the mode. Numbers taken on different task sets are never compared, even if the difference looks convincing.

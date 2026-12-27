@@ -16,7 +16,7 @@ ENGRAMS — модель языка, построенная на статист�
 | композиция по памяти окон, β = 32 | 92,00 | 26,00 |
 | переключение по глубине совпадения | 98,67* | — |
 
-\* замер на 150 отчётных задачах дампа нестрогого режима: +10/−0 против лучшего постоянного слияния (92,00), p = 0,002. *leak* — окно задачи есть в памяти; *gen* — окрестность задачи ±30 исключена. Память покрывает ~~около 0,7 %~~ около 0,34 % корпуса, поэтому gen низкий; см. часть 19.
+\* замер на 150 отчётных задачах дампа нестрогого режима: +10/−0 против лучшего постоянного слияния (92,00), p = 0,002. Новый прогон чемпиона на 2 820 задачах (часть 16): на leak 98,33 против 94,43 у одной n-граммы, на gen 27,91 против 31,56; правило с двумя знаками — в части 16. *leak* — окно задачи есть в памяти; *gen* — окрестность задачи ±30 исключена. Память покрывает ~~около 0,7 %~~ около 0,34 % корпуса, поэтому gen низкий; см. часть 19.
 
 ## Серия
 
@@ -39,7 +39,8 @@ ENGRAMS — модель языка, построенная на статист�
 | 13 | [Память окон: что помнит каждое место корпуса и как найти нужное](docs/articles/ru/13_window_memory.md) | опубликована |
 | 14 | [Воспоминание облаками: как степень β превращает поиск в узнавание](docs/articles/ru/14_cloud_recall.md) | опубликована |
 | 15 | [Воспоминание n-граммами: глубина совпадения как мера знакомства](docs/articles/ru/15_ngram_recall.md) | опубликована |
-| 16–17 | Переключение, чемпион целиком | впереди |
+| 16 | [Переключение: когда вспоминать дословно, а когда по смыслу](docs/articles/ru/16_switching.md) | опубликована |
+| 17 | Чемпион целиком | впереди |
 | 18–19 | Словарь: общая лексика и имена; итоги и открытые направления | впереди |
 
 ## Как запустить
@@ -57,7 +58,7 @@ python scripts/smoke_test.py                 # проверка конвейер
 
 | часть | команда |
 |---|---|
-| 1–15, рисунки | `python docs/figures/make_part01_figures.py` … `make_part15_figures.py` |
+| 1–16, рисунки | `python docs/figures/make_part01_figures.py` … `make_part16_figures.py` |
 | 2, рабочие 300 задач | `python scripts/part02/select_tasks.py` |
 | 3, корпус | `python scripts/fetch_data.py --what corpus`, проверка `python scripts/part03/check_manifest.py` |
 | 3, подготовка строки | `python scripts/part03/preprocess_v3.py --demo` |
@@ -73,6 +74,7 @@ python scripts/smoke_test.py                 # проверка конвейер
 | 13, память окон | `python scripts/part13/build_memory.py`, `python scripts/part13/window_memory.py` и `--leak`, `python scripts/part13/word_order.py` (полный масштаб — `--train-chunks 10-19` с `--leak` и без, после `fetch_data.py --what streams --chunks 10-19`) |
 | 14, замыкание и β | `python scripts/part14/closure.py` и `--leak` (полный масштаб — `--train-chunks 10-19` с `--leak` и без, после `fetch_data.py --what streams --chunks 10-19`) |
 | 15, n-граммы и глубина | `python scripts/part15/ngram.py` и `--leak --cloud` (память от 1 до 584 фрагментов — `--memory-chunks 0-583`, после `fetch_data.py --what streams`); зачем облака — `python scripts/part15/cloud_compare.py` |
+| 16, переключение | `python scripts/part16/switching.py`, `python scripts/part16/writing.py` — таблицы из готовых ответов и текстов чемпиона |
 
 Где лежат данные, что скачивается с Hugging Face и какие ссылки пока заглушки: [docs/DATA_PATHS.md](docs/DATA_PATHS.md).
 

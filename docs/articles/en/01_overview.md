@@ -210,11 +210,13 @@ The prediction is the sum of the continuation bags of the best windows, weighted
 
 The second way to remember is to find places in memory where the last words of the context match the corpus verbatim, and let the words that followed there vote. The **match depth** is how many of the last words match in a row.
 
-The two heads shine in different places. When the match is deep, verbatim recall almost never errs. When it is shallow, composition does better.
+The two heads shine in different places. When the match is deep, verbatim recall almost never errs. ~~When it is shallow, composition does better.~~ When it is shallow, composition is better only on familiar text; on unfamiliar text the n-gram hits the exact word more often at any depth (I found this mistake later, while preparing part 16).
 
 ![Accuracy by match depth](../../figures/en/fig09_depth.png)
 
-Hence a simple rule: if the depth is at least a threshold h₀, output recall, otherwise composition. Depth is a continuous marker available on every task before any prediction is made. Switching reached 98.67% against 92.00% for the best fixed blend of the two heads: 10 tasks won, 0 lost, p = 0.002 (150 report tasks, non-strict dump). Composition is computed on only 8% of positions.
+Hence a simple rule: if the depth is at least a threshold h₀, output recall, otherwise composition. Depth is a continuous marker available on every task before any prediction is made. Switching reached 98.67% against 92.00% for the best fixed blend of the two heads: 10 tasks won, 0 lost, p = 0.002 (150 report tasks, non-strict dump). ~~Composition is computed on only 8% of positions.~~ Eight percent of positions is also true only of familiar text; on unfamiliar text the second way has to be computed in about nine tasks of ten (I found this mistake later, while preparing part 16).
+
+**Refined in part 16.** 92.00% is the blend of the two heads, while n-gram recall alone gave 94.00% in the same measurement. Against it switching won 8 tasks and lost 1 (p = 0.039). A new run of the champion on 2,820 tasks of familiar text confirms the gain: 98.33 against 94.43% (127 won, 17 lost). On unfamiliar text the same rule lowers exact-word accuracy: 31.56 → 27.91%. That is why part 16 adds a second sign to depth, the agreement of votes.
 
 → In depth: part 15 (n-grams), part 16 (switching).
 
@@ -244,7 +246,7 @@ How to read the numbers. Almost everywhere they are **top-1 accuracy** (@1): the
 | Double normalization: columns first, then rows | column-only lost to row-only (33.77 % against 35.71 %); double normalization was adopted as the best. **Clarified in part 9:** this was not gen — the task window lay in memory verbatim | memory of the whole chunk 2 (not gen, see part 9) | part 9 |
 | Strict mode against ~~non-strict~~ the soft implementation of G (the G channel of window memory) | strict is never worse and is better at four of seven comparison points; without the cloud factor **74.31 % against 70.14 %**. Support of G: a median of 133–136 candidates in strict mode against 25,105 in the ~~non-strict~~ soft implementation. (I found the mistake later, in part 11: the comparison was not with the non-strict EPS mode but with a soft implementation of G, where a missing link does not drop the candidate but keeps its previous score.) | leak, 144 content-word tasks | parts 2, 11 |
 | Cloud cosine raised to the power β | going from β = 0 to β = 32 raised accuracy from 74.31 % to **100 %** on leak, and by 3.47 points on gen. **Refined in part 14:** the gain on gen belongs to key G on 144 tasks, about five tasks; for the cloud the same power lowers accuracy on gen (23.67 → 19.67 %, 300 tasks) | 144 tasks (leak) | part 14 |
-| Switching by match depth | **98.67 % against 92.00 %**, 10 tasks won, 0 lost, p = 0.002 | 150 report tasks, non-strict dump | part 16 |
+| Switching by match depth | **98.67 % against 92.00 %**, 10 tasks won, 0 lost, p = 0.002 | 150 report tasks, leak, non-strict dump; against the n-gram alone 98.67 and 94.00 %, new run on 2,820 tasks 98.33 and 94.43 % (refined in part 16) | part 16 |
 | Matching the query to memory | same context boundary: 53.87 % against 22.54 %; same rank limit (15 and 15): 53.52 % against 41.55 % | leak, 284 tasks | part 13 |
 | Zipf weights in the continuation bag (where argmax is taken) | **46.83 % against 10.92 %** with linear weights | leak, 284 tasks | part 13 |
 | Linear weights in the selection bag (where cosine is computed) | **52.82 %** against 43.31 % for a binary bag and 3.52 % for a Zipf-weighted bag. **Refined in part 12:** in a later configuration linear weights hardly differ from plain word counts: 68.75 % against 68.06 % (300 tasks, full memory, content words). The harm from Zipf weights stands | leak, 284 tasks | part 12 |
